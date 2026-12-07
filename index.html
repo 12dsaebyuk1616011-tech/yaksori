@@ -1,0 +1,369 @@
+<style>
+:root{--bg:#0d031b;--p1:#15072b;--p2:#1c0b38;--em:#00F9C0;--tx:#f3f7ff;--mu:#a6b4cc;--bd:rgba(0,249,192,.38)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Arial,sans-serif;font-size:18px}
+.btn{background:linear-gradient(145deg,#163b3a,#0b2224);color:var(--em);border:2px solid var(--em);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -3px 5px rgba(0,0,0,.75),0 4px 12px rgba(0,249,192,.25)}
+.bgo{background:linear-gradient(145deg,#1affcc,#00c99a);color:#061314;border:2px solid #8affea;border-radius:12px;padding:14px 26px;font-size:19px;font-weight:800;cursor:pointer}
+.w{max-width:1360px;margin:0 auto;padding:18px 34px 60px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:14px}
+h1{margin:0;font-size:24px;color:var(--em)}
+.cd{background:var(--p1);border:1px solid var(--bd);border-radius:16px;padding:16px 20px;margin-bottom:14px}
+.dz{border:3px dashed var(--em);background:rgba(0,249,192,.08);border-radius:14px;padding:18px;text-align:center;cursor:pointer}
+.dz.hv{background:rgba(0,249,192,.24)}
+.sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.st{font-size:20px;font-weight:800;color:var(--em);margin:0}
+.rw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+select,input[type="number"]{background:#090214;color:var(--tx);border:1.5px solid var(--em);border-radius:10px;padding:8px 11px;font-size:16px}
+.tg{display:inline-flex;border:2px solid var(--em);border-radius:10px;overflow:hidden}
+.tb{padding:7px 15px;font-size:15px;font-weight:700;border:none;cursor:pointer;background:transparent;color:var(--mu)}
+.tb.on{background:var(--em);color:#061314}
+.em-box{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:10px;background:rgba(0,249,192,.16);border:2px solid var(--em);color:var(--em);font-weight:800;font-size:16px;box-shadow:0 0 12px rgba(0,249,192,.25)}
+.tl{position:relative;overflow-x:auto;background:#080112;border:1.5px solid var(--bd);border-radius:14px;padding:24px 12px 14px;min-height:136px;display:flex;align-items:center;gap:0}
+.trk-wrap{position:relative;display:inline-flex;align-items:center;flex-shrink:0;margin:0;padding:0}
+.bk{position:relative;height:92px;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;user-select:none;border-right:2px solid #080112}
+.bk::after{content:"";position:absolute;inset:0;background:#00F9C0;opacity:.16;pointer-events:none}
+.bk.sel{outline:3px solid var(--em);z-index:2}
+.tt{position:relative;z-index:2;font-weight:800;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td{position:relative;z-index:2;font-size:12px;font-weight:700;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:6px;width:fit-content;color:#fff}
+.sb{position:absolute;right:-24px;top:-20px;z-index:6;background:#0d031b;color:var(--em);border:2px solid var(--em);border-radius:8px;padding:2px 6px;font-size:11px;font-weight:800;cursor:pointer}
+.ph-hit{position:absolute;top:0;bottom:0;width:24px;margin-left:-12px;left:12px;z-index:10;cursor:grab;display:flex;justify-content:center}
+.ph-hit:active{cursor:grabbing}
+.ph-line{width:4px;height:100%;background:#00F9C0;box-shadow:0 0 12px #00F9C0}
+.ph-head{position:absolute;top:2px;width:16px;height:14px;background:#00F9C0;border-radius:4px}
+.se{margin-top:10px;padding:10px 14px;background:var(--p2);border:1.5px solid var(--em);border-radius:12px;display:none;align-items:center;gap:12px;flex-wrap:wrap}
+.ts{width:100%;min-height:120px;margin-top:10px;padding:10px;background:#080112;color:var(--em);border:1.5px solid var(--bd);border-radius:12px;font-family:monospace;font-size:15px;display:none}
+.ms{color:var(--em);font-size:15px;font-weight:600;margin-top:6px}
+</style>
+<div class="w">
+<header><div><h1>[NKPST] Yaksori - Master Sound Architect</h1><div style="color:var(--mu);font-size:14px">100% Lossless Float32 PCM | (C) &amp; (P) 2026-Present SAEBYUK</div></div></header>
+
+
+<div class="cd">
+  <div class="sh">
+    <h2 class="st">Step 0. Drag &amp; Drop Audio Files Here</h2>
+    <div class="rw">
+      <span style="font-size:15px;color:var(--mu)">Send File To:</span>
+      <div class="tg">
+        <button class="tb on" id="dst1" onclick="setDst(1)">Step 1</button>
+        <button class="tb" id="dst2" onclick="setDst(2)">Step 2</button>
+        <button class="tb" id="dst3" onclick="setDst(3)">Step 3</button>
+        <button class="tb" id="dst4" onclick="setDst(4)">Step 4</button>
+      </div>
+    </div>
+  </div>
+  <div id="dz" class="dz" onclick="document.getElementById('fi').click()" ondragover="evDZ(event,1)" ondragleave="evDZ(event,0)" ondrop="dpT(event)">
+    <div style="font-size:20px;font-weight:800;color:var(--em)">DRAG &amp; DROP YOUR .WAV / .M4A / .MP3 TRACKS HERE</div>
+    <div style="color:var(--mu);font-size:15px">(Select Step 1, Step 2, Step 3, or Step 4 above, then Drop or Click)</div>
+    <input id="fi" type="file" accept=".wav,.m4a,.mp3,audio/*" multiple style="display:none" onchange="upF(this.files)" />
+  </div>
+</div>
+<div class="cd">
+  <div class="sh">
+    <h2 class="st">Step 1. Solfeggio &amp; Harmonic Tuning</h2>
+    <div class="rw">
+      <button class="btn" onclick="renS1()">Rendering</button>
+      <button class="btn" onclick="jumpS1(0)">⏮</button>
+      <button class="btn" onclick="playS1()">PLAY</button>
+      <button class="btn" onclick="stopS1()">PAUSE</button>
+      <button class="btn" onclick="jumpS1(1)">⏭</button>
+      <button class="btn" onclick="remS1()">Remove</button>
+    </div>
+  </div>
+  <div style="margin-bottom:12px;background:#080112;border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px">
+    <div class="rw" style="justify-content:space-between;margin-bottom:8px">
+      <span id="s1now" style="color:var(--em);font-weight:800;font-size:16px">🎧Listening Solfeggio</span>
+      <span id="s1clk" style="font-family:monospace;color:var(--em);font-weight:800">00:00 / 00:00</span>
+    </div>
+    <div id="s1bar" onclick="seekS1(event)" style="position:relative;width:100%;height:38px;background:#1c0b38;border-radius:10px;cursor:pointer;border:1.5px solid var(--em)">
+      <div id="s1fill" style="position:absolute;left:0;top:0;bottom:0;width:0%;background:rgba(0,249,192,.28);border-radius:8px;pointer-events:none"></div>
+      <div id="s1ph" onmousedown="startDragS1(event)" style="position:absolute;top:-4px;bottom:-4px;left:0%;width:22px;margin-left:-11px;z-index:5;cursor:grab;display:flex;justify-content:center"><div style="width:4px;height:100%;background:#00F9C0;box-shadow:0 0 10px #00F9C0"></div></div>
+    </div>
+  </div>
+  <div id="s1slot" style="margin-bottom:10px"></div>
+  <div class="rw" style="margin-bottom:10px">
+    <strong>Is it Solfeggio &amp; Harmonics Already?</strong>
+    <div class="tg"><button class="tb" id="ay" onclick="setT(1)">Yes</button><button class="tb on" id="an" onclick="setT(0)">No (Raw 440Hz)</button></div>
+    <span id="mb" style="color:var(--em);font-size:14px"></span>
+  </div>
+  <div class="rw">
+    <select id="sol">
+      <option value="00">00. Brainwave Layering: OFF — For Final Stitching</option>
+      <option value="01" selected>01. 432Hz — Deep Alto &amp; Earth Base (깊은 대지 공명 베이스)</option>
+      <option value="02">02. 432Hz + 174Hz — Stress &amp; Pain Melt (신체 긴장·통증 해방)</option>
+      <option value="03">03. 432Hz + 396Hz — Guilt &amp; Fear Liberation (Solar Plexus Healing)</option>
+      <option value="04">04. 432Hz + 417Hz — Inner Cleansing (명치·한 정화)</option>
+      <option value="05">05. 444Hz — Crisp Speed &amp; C5=528Hz Base (찰진 랩·트랜스 스피드 베이스)</option>
+      <option value="06">06. 285Hz — Eye &amp; Cellular Renewal (시신경·세포·조직 재생)</option>
+      <option value="07A">07A. 528Hz — DNA Repair &amp; Love Harmonic (444Hz Pitch + 528Hz Layer)</option>
+      <option value="07B">07B. 528Hz — Pure Harmonic Layer Only (For Pre-Tuned Tracks)</option>
+      <option value="08">08. 639Hz — Heart &amp; Connection (WE Mode) (심장 개방·관계회복)</option>
+      <option value="09">09. 741Hz — Intuition, Detox &amp; Clarity (목 차크라·직관력·독소 배출)</option>
+      <option value="10">10. 852Hz — Spiritual Order &amp; Inner Alignment (제3의 눈·각성·내면질서)</option>
+      <option value="11">11. 285Hz x 528Hz Criss-Cross (Forever Young)</option>
+      <option value="12">12. Full Awakening: 285Hz x 528Hz + 963Hz (Pineal Gland 활성화)</option>
+    </select>
+    <label class="rw" style="cursor:pointer"><input type="checkbox" id="p01" checked style="width:19px;height:19px;accent-color:var(--em)" /><span>0.1Hz 10s Spatial Breathing Pan</span></label>
+  </div>
+  <div id="s1m" class="ms"></div>
+</div>
+<div class="cd">
+  <div class="sh"><h2 class="st">Step 2. Rainbow Timeline &amp; Manual Crossfade</h2><div class="rw"><button class="btn" onclick="playTL(ph)">PLAY</button><button class="btn" onclick="pauseTL()">PAUSE</button><span id="clk" style="font-family:monospace;font-size:19px;color:var(--em);font-weight:800">00:00 / 00:00</span></div></div>
+  <div class="rw" style="margin-bottom:8px;justify-content:space-between">
+    <div class="rw"><button class="btn" onclick="scTL(-260)">PREV</button><button class="btn" onclick="scTL(260)">NEXT</button><button class="btn" onclick="zmTL(-0.25)">- Zoom</button><button class="btn" onclick="zmTL(0.25)">+ Zoom</button></div>
+    <div class="rw"><span>Playhead(s):</span><input type="number" id="phi" value="0" min="0" step="0.5" style="width:85px" onchange="setPH(this.value)" /><button class="btn" onclick="delS()">Remove</button></div>
+  </div>
+  <div class="tl" id="tl" onclick="clickTL(event)"><div class="ph-hit" id="phh" onmousedown="startDragPH(event)"><div class="ph-head"></div><div class="ph-line"></div></div><div style="color:var(--mu);margin:auto">Select Step 2 in Step 0 and drop tracks to build the magnetic Rainbow Timeline.</div></div>
+  <div class="se" id="se"><strong style="color:var(--em)" id="selb">CF:</strong><input type="range" id="ses" min="0" max="10" step="0.1" value="1.5" style="width:170px;accent-color:var(--em)" oninput="syncCF(this.value,0)" /><input type="number" id="sen" min="0" max="10" step="0.1" value="1.5" style="width:80px" onkeydown="if(event.key==='Enter')syncCF(this.value,1)" onchange="syncCF(this.value,1)" /><span>sec (Enter then PLAY)</span></div>
+</div>
+<div class="cd">
+  <div class="sh">
+    <h2 class="st">Step 3. Brainwave Layering</h2>
+    <div class="rw">
+      <button class="btn" onclick="renS3()">Rendering</button>
+      <button class="btn" onclick="jumpS3(0)">⏮</button>
+      <button class="btn" onclick="playS3()">PLAY</button>
+      <button class="btn" onclick="stopS3()">PAUSE</button>
+      <button class="btn" onclick="jumpS3(1)">⏭</button>
+      <button class="btn" onclick="remS3()">Remove</button>
+      <div class="tg"><button class="tb on" id="bwon" onclick="setBW(1)">ON</button><button class="tb" id="bwoff" onclick="setBW(0)">OFF</button></div>
+    </div>
+  </div>
+  <div style="margin-bottom:12px;background:#080112;border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px">
+    <div class="rw" style="justify-content:space-between;margin-bottom:8px">
+      <span id="s3now" style="color:var(--em);font-weight:800;font-size:16px">🎧Brainwave Listening</span>
+      <span id="s3clk" style="font-family:monospace;color:var(--em);font-weight:800">00:00 / 00:00</span>
+    </div>
+    <div id="s3bar" onclick="seekS3(event)" style="position:relative;width:100%;height:38px;background:#1c0b38;border-radius:10px;cursor:pointer;border:1.5px solid var(--em);display:flex;align-items:center">
+      <div id="s3fill" style="position:absolute;left:0;top:0;bottom:0;width:0%;background:rgba(0,249,192,.28);border-radius:8px;pointer-events:none"></div>
+      <div id="s3segs" style="position:relative;z-index:2;width:100%;height:100%;display:flex;pointer-events:none"></div>
+      <div id="s3ph" onmousedown="startDragS3(event)" style="position:absolute;top:-4px;bottom:-4px;left:0%;width:22px;margin-left:-11px;z-index:5;cursor:grab;display:flex;justify-content:center"><div style="width:4px;height:100%;background:#00F9C0;box-shadow:0 0 10px #00F9C0"></div></div>
+    </div>
+  </div>
+  <div class="rw" style="margin-bottom:12px">
+    <select id="bwm" onchange="drawBWSegs()">
+      <option value="full" selected>1. Full 4-Stage (Alpha -> Theta -> Delta -> Gamma)</option>
+      <option value="alpha">2. Alpha Only (10Hz)</option>
+      <option value="theta">3. Theta Only (6Hz)</option>
+      <option value="delta">4. Delta Only (2Hz)</option>
+      <option value="gamma">5. Gamma Only (40Hz)</option>
+      <option value="tdg">6. Theta -> Delta -> Gamma</option>
+    </select>
+    <strong>Volume:</strong><input type="range" id="bws" min="0" max="10" step="0.1" value="0.6" style="width:140px;accent-color:var(--em)" oninput="syncBW(this.value)" /><input type="number" id="bwn" min="0" max="10" step="0.1" value="0.6" style="width:78px" oninput="syncBW(this.value)" /><span>%</span>
+    <span id="s3slot"></span>
+  </div>
+  <button class="btn" onclick="genTS()">Time Stamps at Final Stitching</button>
+  <textarea id="tsb" class="ts" readonly></textarea>
+</div>
+<div class="cd">
+  <div class="sh">
+    <h2 class="st">Step 4. Subliminal Soul Chant Floor Layer</h2>
+    <div class="rw">
+      <button class="btn" onclick="renS4()">Rendering</button>
+      <button class="btn" onclick="jumpS4(0)">⏮</button>
+      <button class="btn" onclick="playS4()">PLAY</button>
+      <button class="btn" onclick="stopS4()">PAUSE</button>
+      <button class="btn" onclick="jumpS4(1)">⏭</button>
+      <button class="btn" onclick="remS4()">Remove</button>
+      <div class="tg"><button class="tb on" id="s4on" onclick="setS4(1)">ON</button><button class="tb" id="s4off" onclick="setS4(0)">OFF</button></div>
+    </div>
+  </div>
+  <div style="margin-bottom:12px;background:#080112;border:1.5px solid var(--bd);border-radius:12px;padding:12px 14px">
+    <div class="rw" style="justify-content:space-between;margin-bottom:8px">
+      <span id="s4now" style="color:var(--em);font-weight:800;font-size:16px">🎧Subliminal Listening</span>
+      <span id="s4clk" style="font-family:monospace;color:var(--em);font-weight:800">00:00 / 00:00</span>
+    </div>
+    <div id="s4bar" onclick="seekS4(event)" style="position:relative;width:100%;height:38px;background:#1c0b38;border-radius:10px;cursor:pointer;border:1.5px solid var(--em)">
+      <div id="s4fill" style="position:absolute;left:0;top:0;bottom:0;width:0%;background:rgba(0,249,192,.28);border-radius:8px;pointer-events:none"></div>
+      <div id="s4ph" onmousedown="startDragS4(event)" style="position:absolute;top:-4px;bottom:-4px;left:0%;width:22px;margin-left:-11px;z-index:5;cursor:grab;display:flex;justify-content:center"><div style="width:4px;height:100%;background:#00F9C0;box-shadow:0 0 10px #00F9C0"></div></div>
+    </div>
+  </div>
+  <div class="rw">
+    <label class="btn">Upload Chant<input type="file" accept=".wav,.m4a,.mp3,audio/*" style="display:none" onchange="upC(this.files[0])" /></label>
+    <span id="cnm" style="color:var(--mu)">No chant loaded.</span>
+    <span>Vol:</span><input type="number" id="cvl" value="18" min="0" max="100" step="1" style="width:78px" /><span>%</span>
+    <span id="s4slot"></span>
+  </div>
+</div>
+
+<div class="rw" style="justify-content:center;gap:22px;margin-top:20px">
+  <button class="bgo" onclick="expW(16)">Export 16-bit WAV</button>
+  <button class="bgo" onclick="expW(24)">Export 24-bit WAV</button>
+</div>
+<div id="exm" class="ms" style="text-align:center;margin-top:10px;font-size:17px"></div>
+</div>
+
+<script>
+const HEX=["#B4182F","#ff6800","#ffff00","#077C03","#0073cf","#560591","#C57BFA"];
+let ctx,trks=[],cfs=[],sel=-1,sIdx=-1,pxPerSec=1.2,tuned=0,bwA=1,cBuf,pl=0,srcs=[],t0=0,ph=0,tmr,s1S,s1B,dst=1,s1Trk=null,s3Trk=null,draggingPH=false;
+function getEl(id){return document.getElementById(id);}
+function ac(){if(!ctx)ctx=new AudioContext({sampleRate:48000});if(ctx.state==="suspended")ctx.resume();return ctx;}
+function setDst(n){dst=n;[1,2,3].forEach(k=>getEl("dst"+k).classList.toggle("on",k===n));}
+function evDZ(e,on){e.preventDefault();e.stopPropagation();getEl("dz").classList.toggle("hv",!!on);}
+function dpT(e){evDZ(e,0);if(e.dataTransfer&&e.dataTransfer.files)upF(e.dataTransfer.files);}
+function setT(v){tuned=v;getEl("ay").classList.toggle("on",!!v);getEl("an").classList.toggle("on",!v);}
+function setBW(v){bwA=v;getEl("bwon").classList.toggle("on",!!v);getEl("bwoff").classList.toggle("on",!v);}
+function syncBW(v){const n=Math.max(0,Math.min(10,parseFloat(v)||0));getEl("bws").value=n;getEl("bwn").value=n;}
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function chkM(ab,nm){const u=new Uint8Array(ab.slice(0,65536));let s="";for(let i=0;i<u.length;i++)if(u[i]>=32&&u[i]<=126)s+=String.fromCharCode(u[i]);const a=(nm+" "+s).toLowerCase(),ok=a.includes("saebyuk")||a.includes("444hz")||a.includes("528hz")||a.includes("432hz");setT(ok?1:0);getEl("mb").textContent=ok?"Auto-Detected: Pre-Tuned (Yes)":"Auto-Detected: Raw 440Hz (No)";}
+async function upF(fl){
+  const c=ac();
+  for(const f of fl){
+    const ab=await f.arrayBuffer();chkM(ab,f.name);
+    const b=await c.decodeAudioData(ab.slice(0));
+    const item={name:f.name.replace(/\.[^/.]+$/,""),buf:b,dur:b.duration};
+    if(dst===1){s1Trk=item;s1B=null;getEl("s1slot").innerHTML='<div class="em-box">'+item.name+' ('+fmt(item.dur)+')</div>';}
+    else if(dst===3){s3Trk=item;getEl("s3slot").innerHTML='<div class="em-box">'+item.name+' ('+fmt(item.dur)+')</div>';}
+    else{trks.push(item);if(trks.length>1)cfs.push(1.5);}
+  }
+  if(dst===2)drawTL();
+}
+function remS1(){stopSingle();s1Trk=null;s1B=null;getEl("s1slot").innerHTML="";getEl("s1m").textContent="";}
+function remS3(){stopSingle();s3Trk=null;getEl("s3slot").innerHTML="";}
+function stopSingle(){if(s1S){try{s1S.stop()}catch(e){}s1S=null;}getEl("s1b").textContent="PLAY PREVIEW";}
+function playS1Raw(){if(!s1Trk)return;stopSingle();const c=ac();s1S=c.createBufferSource();s1S.buffer=s1Trk.buf;s1S.playbackRate.value=rat();s1S.connect(c.destination);s1S.onended=()=>{s1S=null;};s1S.start(0);}
+async function playS3(){if(!s3Trk)return;stopSingle();const c=ac(),r=rat(),ln=Math.ceil(s3Trk.buf.length/r),oc=new OfflineAudioContext(2,ln,48000);routeM(oc,s3Trk.buf,r,0,ln/48000,0,0);addB(oc,ln/48000);const ren=await oc.startRendering();s1S=c.createBufferSource();s1S.buffer=ren;s1S.connect(c.destination);s1S.onended=()=>{s1S=null;};s1S.start(0);}
+async function upC(f){if(!f)return;cBuf=await ac().decodeAudioData(await f.arrayBuffer());getEl("cnm").textContent="Loaded: "+f.name+" ("+fmt(cBuf.duration)+")";}
+function drawTL(){
+  const el=getEl("tl");el.innerHTML='<div class="ph-hit" id="phh" onmousedown="startDragPH(event)"><div class="ph-head"></div><div class="ph-line"></div></div>';
+  if(!trks.length){el.innerHTML+='<div style="color:var(--mu);margin:auto">Select Step 2 in Step 0 and drop tracks to build the magnetic Rainbow Timeline.</div>';updC();return;}
+  trks.forEach((t,i)=>{
+    const wrap=document.createElement("div");wrap.className="trk-wrap";
+    const netSec=Math.max(4,eDur(t)-(i<trks.length-1?(cfs[i]||0):0));
+    const wPx=Math.max(54,Math.round(netSec*pxPerSec));
+    const d=document.createElement("div");d.className="bk"+(i===sel?" sel":"");d.style.width=wPx+"px";d.style.backgroundColor=HEX[i%7];d.draggable=true;
+    d.onclick=ev=>{ev.stopPropagation();sel=i;clickTL(ev);drawTL();};
+    d.ondragstart=e=>e.dataTransfer.setData("t",i);d.ondragover=e=>e.preventDefault();
+    d.ondrop=e=>{e.preventDefault();const fr=+e.dataTransfer.getData("t");if(fr!==i){trks.splice(i,0,trks.splice(fr,1)[0]);drawTL();}};
+    d.innerHTML='<div class="tt" style="color:'+((i%7)===2?'#111':'#fff')+'">'+(i+1)+'. '+t.name+'</div><div class="td">'+fmt(t.dur)+'</div>';
+    wrap.appendChild(d);
+    if(i<trks.length-1){const cf=cfs[i]??1.5,b=document.createElement("button");b.className="sb";b.textContent="CF "+cf.toFixed(1)+"s";b.onclick=ev=>{ev.stopPropagation();openCF(i);};wrap.appendChild(b);}
+    el.appendChild(wrap);
+  });
+  updC();
+}
+function totalPx(){return Math.max(1,tDur()*pxPerSec);}
+function movePHByClientX(cx){
+  if(!trks.length)return;
+  const el=getEl("tl"),rect=el.getBoundingClientRect();
+  const x=Math.max(0,cx-rect.left+el.scrollLeft-12);
+  setPH((x/totalPx())*tDur());
+}
+function clickTL(e){if(draggingPH)return;movePHByClientX(e.clientX);if(pl){pauseTL();playTL(ph);}}
+function startDragPH(e){e.stopPropagation();draggingPH=true;}
+window.addEventListener("mousemove",e=>{if(draggingPH)movePHByClientX(e.clientX);});
+window.addEventListener("mouseup",()=>{if(draggingPH){draggingPH=false;if(pl){pauseTL();playTL(ph);}}});
+function openCF(i){sIdx=i;getEl("se").style.display="flex";const v=cfs[i]??1.5;getEl("selb").textContent="Track "+(i+1)+"->"+(i+2)+" CF:";getEl("ses").value=v;getEl("sen").value=v;}
+function syncCF(v,jp){if(sIdx<0)return;const n=Math.max(0,Math.min(10,parseFloat(v)||0));cfs[sIdx]=n;getEl("ses").value=n;getEl("sen").value=n;drawTL();if(jp){let t=0;for(let i=0;i<=sIdx;i++)t+=eDur(trks[i])-(i<sIdx?cfs[i]:0);setPH(Math.max(0,t-n-2.5));if(pl){pauseTL();playTL(ph);}}}
+function scTL(dx){getEl("tl").scrollLeft+=dx;}
+function zmTL(dw){pxPerSec=Math.max(0.3,Math.min(8.0,pxPerSec+dw));drawTL();}
+function delS(){if(sel>=0){trks.splice(sel,1);cfs=new Array(Math.max(0,trks.length-1)).fill(1.5);sel=-1;drawTL();}}
+function rat(){if(tuned)return 1;const m=getEl("sol").value;return["01","02","03","04"].includes(m)?432/440:["05","06","07A","08","09","10","11","12"].includes(m)?444/440:1;}
+function eDur(t){return t.dur/rat();}
+function tDur(){return Math.max(0,trks.reduce((a,t,i)=>a+eDur(t)-(i<trks.length-1?(cfs[i]||0):0),0));}
+function setPH(s){ph=Math.max(0,Math.min(tDur(),+s||0));getEl("phi").value=ph.toFixed(1);updC();}
+function updC(){
+  getEl("clk").textContent=fmt(ph)+" / "+fmt(tDur());
+  const hit=getEl("phh");if(hit){hit.style.left=(12+ph*pxPerSec)+"px";}
+}
+function pauseTL(){pl=0;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];clearInterval(tmr);}
+function playTL(off){if(!trks.length)return;pauseTL();const c=ac(),r=rat();pl=1;t0=c.currentTime-off;let cur=0;trks.forEach((t,i)=>{const d=t.dur/r,ci=i>0?(cfs[i-1]||0):0,co=i<trks.length-1?(cfs[i]||0):0,st=cur,en=st+d;if(en>off){const s=c.createBufferSource();s.buffer=t.buf;s.playbackRate.value=r;const g=c.createGain(),wh=c.currentTime+Math.max(0,st-off),of2=Math.max(0,(off-st)*r);if(ci>0&&off<st+ci){g.gain.setValueAtTime(.001,wh);g.gain.linearRampToValueAtTime(1,c.currentTime+(st+ci-off));}else g.gain.setValueAtTime(1,wh);if(co>0&&(en-co)>off){g.gain.setValueAtTime(1,c.currentTime+(en-co-off));g.gain.linearRampToValueAtTime(.001,c.currentTime+(en-off));}s.connect(g).connect(c.destination);s.start(wh,of2);srcs.push(s);}cur=en-co;});tmr=setInterval(()=>{if(!pl)return;ph=c.currentTime-t0;if(ph>=tDur()){pauseTL();setPH(0);}else{getEl("phi").value=ph.toFixed(1);updC();}},100);}
+async function renS1(){const t=s1Trk||(sel>=0?trks[sel]:trks[0]);if(!t){getEl("s1m").textContent="Drop a track into Step 1 first.";return;}getEl("s1m").textContent="Rendering "+t.name+"...";const r=rat(),ln=Math.ceil(t.buf.length/r),oc=new OfflineAudioContext(2,ln,48000);routeM(oc,t.buf,r,0,ln/48000,0,0);addH(oc,ln/48000);s1B=await oc.startRendering();getEl("s1m").textContent="Rendered: "+t.name+" ready!";}
+function togS1(){const b=getEl("s1b");if(s1S){stopSingle();return;}if(!s1B){getEl("s1m").textContent="Click Rendering first.";return;}const c=ac();s1S=c.createBufferSource();s1S.buffer=s1B;s1S.connect(c.destination);s1S.onended=()=>{s1S=null;b.textContent="PLAY PREVIEW";};s1S.start(0);b.textContent="STOP PREVIEW";}
+function routeM(oc,buf,r,cur,d,ci,co){const s=oc.createBufferSource();s.buffer=buf;s.playbackRate.value=r;const g=oc.createGain();if(ci>0){g.gain.setValueAtTime(.0001,cur);g.gain.linearRampToValueAtTime(1,cur+ci);}else g.gain.setValueAtTime(1,cur);if(co>0){g.gain.setValueAtTime(1,cur+d-co);g.gain.linearRampToValueAtTime(.0001,cur+d);}if(getEl("p01").checked){const p=oc.createStereoPanner(),l=oc.createOscillator(),lg=oc.createGain();l.frequency.value=.1;lg.gain.value=.22;l.connect(lg).connect(p.pan);s.connect(g).connect(p).connect(oc.destination);l.start(cur);l.stop(cur+d);}else s.connect(g).connect(oc.destination);s.start(cur);}
+function addH(oc,sec){const m=getEl("sol").value,hzs=m==="02"?[174]:m==="03"?[396]:m==="04"?[417]:m==="06"?[285]:(m==="07A"||m==="07B")?[528]:m==="08"?[639]:m==="09"?[741]:m==="10"?[852]:m==="11"?[285,528]:m==="12"?[285,528,963]:[];hzs.forEach(hz=>{const o=oc.createOscillator();o.frequency.value=hz;const g=oc.createGain();g.gain.value=.015;o.connect(g).connect(oc.destination);o.start(0);o.stop(sec);});}
+function addB(oc,sec){if(!bwA||getEl("sol").value==="00")return;const vp=Math.max(0,Math.min(10,+getEl("bwn").value||0));if(!vp)return;const amp=(vp/100)*.35,m=getEl("bwm").value,mg=oc.createChannelMerger(2),lo=oc.createOscillator(),ro=oc.createOscillator();lo.frequency.setValueAtTime(200,0);ro.frequency.setValueAtTime(m==="alpha"?210:m==="theta"||m==="tdg"?206:m==="delta"?202:m==="gamma"?240:210,0);if(m==="tdg"){ro.frequency.linearRampToValueAtTime(202,sec*.6);ro.frequency.linearRampToValueAtTime(240,sec);}else if(m==="full"){ro.frequency.linearRampToValueAtTime(206,sec*.3);ro.frequency.linearRampToValueAtTime(202,sec*.7);ro.frequency.linearRampToValueAtTime(240,sec);}const g=oc.createGain();g.gain.setValueAtTime(.0001,0);g.gain.linearRampToValueAtTime(amp,Math.min(15,sec*.2));g.gain.setValueAtTime(amp,Math.max(0,sec-5));g.gain.linearRampToValueAtTime(.0001,sec);lo.connect(mg,0,0);ro.connect(mg,0,1);mg.connect(g).connect(oc.destination);lo.start(0);ro.start(0);lo.stop(sec);ro.stop(sec);}
+function genTS(){const b=getEl("tsb");b.style.display="block";if(!trks.length){b.value="Drop tracks into Step 2 first.";return;}let c=0;b.value=trks.map((t,i)=>{const s=fmt(c)+" - "+t.name;c+=eDur(t)-(i<trks.length-1?(cfs[i]||0):0);return s;}).join("\n");}
+async function expW(bits){const list=trks.length?trks:(s3Trk?[s3Trk]:(s1Trk?[s1Trk]:[]));if(!list.length){getEl("exm").textContent="Load a track first.";return;}getEl("exm").textContent="Rendering "+bits+"-bit/48kHz Lossless WAV...";const sec=trks.length?tDur():eDur(list[0]),oc=new OfflineAudioContext(2,Math.ceil(sec*48000),48000),r=rat();let cur=0;list.forEach((t,i)=>{const d=t.dur/r;routeM(oc,t.buf,r,cur,d,i>0?(cfs[i-1]||0):0,i<list.length-1?(cfs[i]||0):0);cur+=d-(i<list.length-1?(cfs[i]||0):0);});addH(oc,sec);addB(oc,sec);if(cBuf){const cs=oc.createBufferSource();cs.buffer=cBuf;cs.loop=true;const cg=oc.createGain();cg.gain.value=(+getEl("cvl").value||18)/100;cs.connect(cg).connect(oc.destination);cs.start(0);cs.stop(sec);}const ren=await oc.startRendering(),bl=mkW(ren,bits),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="NKPST_Master_"+getEl("sol").value+"_"+bits+"bit_SAEBYUK.wav";a.click();getEl("exm").textContent="Exported "+bits+"-bit/48kHz WAV ("+fmt(sec)+") with (C) & (P) 2026-Present SAEBYUK Metadata!";}
+function mkW(ab,bits){const sr=ab.sampleRate,bps=bits/8,nf=ab.length,ds=nf*2*bps,meta="Copyright: (C) & (P) 2026-Present SAEBYUK | "+getEl("sol").selectedOptions[0].text,mb=new TextEncoder().encode(meta+"\0"),pm=mb.length+(mb.length%2),lcs=12+pm,buf=new ArrayBuffer(44+ds+8+lcs),v=new DataView(buf),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};ws(0,"RIFF");v.setUint32(4,36+ds+8+lcs,true);ws(8,"WAVE");ws(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2*bps,true);v.setUint16(32,2*bps,true);v.setUint16(34,bits,true);ws(36,"data");v.setUint32(40,ds,true);const c0=ab.getChannelData(0),c1=ab.numberOfChannels>1?ab.getChannelData(1):c0;let o=44;for(let i=0;i<nf;i++){const sp=[Math.max(-1,Math.min(1,c0[i])),Math.max(-1,Math.min(1,c1[i]))];for(let c=0;c<2;c++){if(bits===16){v.setInt16(o,sp[c]<0?sp[c]*32768:sp[c]*32767,true);o+=2;}else{const s=Math.max(-8388608,Math.min(8388607,Math.round(sp[c]*8388607)));v.setUint8(o,s&255);v.setUint8(o+1,(s>>8)&255);v.setUint8(o+2,(s>>16)&255);o+=3;}}}ws(o,"LIST");v.setUint32(o+4,lcs,true);ws(o+8,"INFO");ws(o+12,"ICMT");v.setUint32(o+16,pm,true);for(let i=0;i<mb.length;i++)v.setUint8(o+20+i,mb[i]);return new Blob([buf],{type:"audio/wav"});}
+window.addEventListener("dragover",e=>e.preventDefault(),false);
+window.addEventListener("drop",e=>e.preventDefault(),false);
+function addH(oc,sec){const m=getEl("sol").value,hzs=m==="02"?[174]:m==="03"?[396]:m==="04"?[417]:m==="06"?[285]:(m==="07A"||m==="07B")?[528]:m==="08"?[639]:m==="09"?[741]:m==="10"?[852]:m==="11"?[285,528]:m==="12"?[285,528,963]:[];hzs.forEach(hz=>{const o=oc.createOscillator(),f=oc.createBiquadFilter(),g=oc.createGain();o.frequency.value=hz;f.type="lowpass";f.frequency.value=260;g.gain.setValueAtTime(0.0001,0);g.gain.linearRampToValueAtTime(0.0022,Math.min(3,sec*0.1));g.gain.setValueAtTime(0.0022,Math.max(0,sec-3));g.gain.linearRampToValueAtTime(0.0001,sec);o.connect(f).connect(g).connect(oc.destination);o.start(0);o.stop(sec);});}
+let s3Buf=null,s3Src=null,s3T0=0,s3Off=0,s3Tmr=null,s3Name="";
+function addB(oc,sec){if(!bwA)return;const vp=Math.max(0,Math.min(10,+getEl("bwn").value||0));if(!vp)return;const amp=(vp/100)*.35,m=getEl("bwm").value,mg=oc.createChannelMerger(2),lo=oc.createOscillator(),ro=oc.createOscillator();lo.frequency.setValueAtTime(200,0);ro.frequency.setValueAtTime(m==="alpha"?210:m==="theta"||m==="tdg"?206:m==="delta"?202:m==="gamma"?240:210,0);if(m==="tdg"){ro.frequency.linearRampToValueAtTime(202,sec*.6);ro.frequency.linearRampToValueAtTime(240,sec);}else if(m==="full"){ro.frequency.linearRampToValueAtTime(206,sec*.3);ro.frequency.linearRampToValueAtTime(202,sec*.7);ro.frequency.linearRampToValueAtTime(240,sec);}const g=oc.createGain();g.gain.setValueAtTime(.0001,0);g.gain.linearRampToValueAtTime(amp,Math.min(15,sec*.2));g.gain.setValueAtTime(amp,Math.max(0,sec-5));g.gain.linearRampToValueAtTime(.0001,sec);lo.connect(mg,0,0);ro.connect(mg,0,1);mg.connect(g).connect(oc.destination);lo.start(0);ro.start(0);lo.stop(sec);ro.stop(sec);}
+async function renS3(){const list=trks.length?trks:(s3Trk?[s3Trk]:(s1Trk?[s1Trk]:[]));if(!list.length){getEl("s3now").textContent="Load tracks in Step 2 or Step 3 first.";return;}s3Name=trks.length?"Rainbow Timeline Stitched ("+trks.length+" Tracks)":list[0].name;getEl("s3now").textContent="Rendering: "+s3Name+"...";const sec=trks.length?tDur():eDur(list[0]),oc=new OfflineAudioContext(2,Math.ceil(sec*48000),48000),r=rat();let cur=0;list.forEach((t,i)=>{const d=t.dur/r;routeM(oc,t.buf,r,cur,d,i>0?(cfs[i-1]||0):0,i<list.length-1?(cfs[i]||0):0);cur+=d-(i<list.length-1?(cfs[i]||0):0);});addH(oc,sec);addB(oc,sec);s3Buf=await oc.startRendering();s3Off=0;updS3Bar();getEl("s3now").textContent="Ready to Play: "+s3Name+(bwA?" [Brainwave ON "+getEl("bwn").value+"%]":" [Brainwave OFF]");}
+function updS3Bar(){const tot=s3Buf?s3Buf.duration:0;getEl("s3clk").textContent=fmt(s3Off)+" / "+fmt(tot);getEl("s3fill").style.width=(tot>0?(s3Off/tot)*100:0)+"%";}
+function stopS3(){if(s3Src){try{s3Src.stop()}catch(e){}s3Src=null;}clearInterval(s3Tmr);}
+async function playS3(){if(!s3Buf)await renS3();if(!s3Buf)return;stopS3();const c=ac();s3Src=c.createBufferSource();s3Src.buffer=s3Buf;s3Src.connect(c.destination);s3T0=c.currentTime-s3Off;s3Src.start(0,s3Off);s3Tmr=setInterval(()=>{s3Off=c.currentTime-s3T0;if(s3Off>=s3Buf.duration){stopS3();s3Off=0;}updS3Bar();},120);}
+function seekS3(e){if(!s3Buf)return;const r=getEl("s3bar").getBoundingClientRect();s3Off=Math.max(0,Math.min(s3Buf.duration,((e.clientX-r.left)/r.width)*s3Buf.duration));updS3Bar();if(s3Src)playS3();}
+function remS3(){stopS3();s3Buf=null;s3Off=0;s3Trk=null;getEl("s3slot").innerHTML="";getEl("s3now").textContent="Cleared.";updS3Bar();}
+let s4A=1,s4Buf=null,s4Src=null,s4T0=0,s4Off=0,s4Tmr=null,dragS3=false,dragS4=false;
+function setDst(n){dst=n;[1,2,3,4].forEach(k=>{const el=getEl("dst"+k);if(el)el.classList.toggle("on",k===n);});}
+function setS4(v){s4A=v;getEl("s4on").classList.toggle("on",!!v);getEl("s4off").classList.toggle("on",!v);}
+async function upF(fl){
+  const c=ac();
+  for(const f of fl){
+    const ab=await f.arrayBuffer();chkM(ab,f.name);
+    const b=await c.decodeAudioData(ab.slice(0));
+    const item={name:f.name.replace(/\.[^/.]+$/,""),buf:b,dur:b.duration};
+    if(dst===1){s1Trk=item;s1B=null;getEl("s1slot").innerHTML='<div class="em-box">'+item.name+' ('+fmt(item.dur)+')</div>';}
+    else if(dst===3){s3Trk=item;getEl("s3slot").innerHTML='<div class="em-box">'+item.name+' ('+fmt(item.dur)+')</div>';}
+    else if(dst===4){cBuf=b;s4Buf=null;getEl("cnm").textContent="";getEl("s4slot").innerHTML='<div class="em-box">'+item.name+' ('+fmt(item.dur)+')</div>';}
+    else{trks.push(item);if(trks.length>1)cfs.push(1.5);}
+  }
+  if(dst===2)drawTL();
+}
+async function upC(f){if(!f)return;cBuf=await ac().decodeAudioData(await f.arrayBuffer());s4Buf=null;getEl("cnm").textContent="";getEl("s4slot").innerHTML='<div class="em-box">'+f.name+' ('+fmt(cBuf.duration)+')</div>';}
+function drawBWSegs(){
+  const m=getEl("bwm").value,box=getEl("s3segs");if(!box)return;
+  const list=m==="full"?["Alpha 25%","Theta 25%","Delta 25%","Gamma 25%"]:m==="tdg"?["Theta 33.33%","Delta 33.33%","Gamma 33.33%"]:[m[0].toUpperCase()+m.slice(1)+" 100%"];
+  box.innerHTML=list.map((txt,idx)=>'<div style="flex:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000;'+(idx<list.length-1?'border-right:1.5px dashed rgba(0,249,192,.7)':'')+'">'+txt+'</div>').join("");
+}
+drawBWSegs();
+function updS3Bar(){const tot=s3Buf?s3Buf.duration:0,pct=tot>0?(s3Off/tot)*100:0;getEl("s3clk").textContent=fmt(s3Off)+" / "+fmt(tot);getEl("s3fill").style.width=pct+"%";getEl("s3ph").style.left=pct+"%";}
+function jumpS3(end){if(!s3Buf)return;s3Off=end?Math.max(0,s3Buf.duration-0.1):0;updS3Bar();if(s3Src)playS3();}
+function startDragS3(e){e.stopPropagation();dragS3=true;}
+async function renS4(){
+  const baseList=trks.length?trks:(s3Trk?[s3Trk]:(s1Trk?[s1Trk]:[]));
+  if(!baseList.length&&!cBuf){getEl("s4now").textContent="🎧Subliminal Listening — Load chant or tracks first.";return;}
+  getEl("s4now").textContent="🎧Subliminal Listening — Rendering...";
+  const sec=baseList.length?(trks.length?tDur():eDur(baseList[0])):cBuf.duration;
+  const oc=new OfflineAudioContext(2,Math.ceil(sec*48000),48000),r=rat();let cur=0;
+  baseList.forEach((t,i)=>{const d=t.dur/r;routeM(oc,t.buf,r,cur,d,i>0?(cfs[i-1]||0):0,i<baseList.length-1?(cfs[i]||0):0);cur+=d-(i<baseList.length-1?(cfs[i]||0):0);});
+  if(s4A&&cBuf){const cs=oc.createBufferSource();cs.buffer=cBuf;cs.loop=true;const cg=oc.createGain();cg.gain.value=(+getEl("cvl").value||18)/100;cs.connect(cg).connect(oc.destination);cs.start(0);cs.stop(sec);}
+  s4Buf=await oc.startRendering();s4Off=0;updS4Bar();
+  getEl("s4now").textContent="🎧Subliminal Listening — Ready ("+(s4A?"ON "+getEl("cvl").value+"%":"OFF")+")";
+}
+function updS4Bar(){const tot=s4Buf?s4Buf.duration:0,pct=tot>0?(s4Off/tot)*100:0;getEl("s4clk").textContent=fmt(s4Off)+" / "+fmt(tot);getEl("s4fill").style.width=pct+"%";getEl("s4ph").style.left=pct+"%";}
+function stopS4(){if(s4Src){try{s4Src.stop()}catch(e){}s4Src=null;}clearInterval(s4Tmr);}
+async function playS4(){if(!s4Buf)await renS4();if(!s4Buf)return;stopS4();const c=ac();s4Src=c.createBufferSource();s4Src.buffer=s4Buf;s4Src.connect(c.destination);s4T0=c.currentTime-s4Off;s4Src.start(0,s4Off);s4Tmr=setInterval(()=>{s4Off=c.currentTime-s4T0;if(s4Off>=s4Buf.duration){stopS4();s4Off=0;}updS4Bar();},120);}
+function jumpS4(end){if(!s4Buf)return;s4Off=end?Math.max(0,s4Buf.duration-0.1):0;updS4Bar();if(s4Src)playS4();}
+function seekS4(e){if(!s4Buf)return;const r=getEl("s4bar").getBoundingClientRect();s4Off=Math.max(0,Math.min(s4Buf.duration,((e.clientX-r.left)/r.width)*s4Buf.duration));updS4Bar();if(s4Src)playS4();}
+function remS4(){stopS4();s4Buf=null;s4Off=0;cBuf=null;getEl("s4slot").innerHTML="";getEl("s4now").textContent="🎧Subliminal Listening";updS4Bar();}
+function startDragS4(e){e.stopPropagation();dragS4=true;}
+window.addEventListener("mousemove",e=>{
+  if(dragS3&&s3Buf){const r=getEl("s3bar").getBoundingClientRect();s3Off=Math.max(0,Math.min(s3Buf.duration,((e.clientX-r.left)/r.width)*s3Buf.duration));updS3Bar();}
+  if(dragS4&&s4Buf){const r=getEl("s4bar").getBoundingClientRect();s4Off=Math.max(0,Math.min(s4Buf.duration,((e.clientX-r.left)/r.width)*s4Buf.duration));updS4Bar();}
+});
+window.addEventListener("mouseup",()=>{
+  if(dragS3){dragS3=false;if(s3Src)playS3();}
+  if(dragS4){dragS4=false;if(s4Src)playS4();}
+});
+let s1Src=null,s1T0=0,s1Off=0,s1Tmr=null,dragS1=false;
+function updS1Bar(){const curB=s1B||(s1Trk?s1Trk.buf:null),tot=curB?curB.duration:0,pct=tot>0?(s1Off/tot)*100:0;getEl("s1clk").textContent=fmt(s1Off)+" / "+fmt(tot);getEl("s1fill").style.width=pct+"%";getEl("s1ph").style.left=pct+"%";}
+function stopS1(){if(s1Src){try{s1Src.stop()}catch(e){}s1Src=null;}clearInterval(s1Tmr);}
+async function renS1(){
+  if(!s1Trk){getEl("s1now").textContent="🎧Listening Solfeggio — Load Step 1 track first.";return;}
+  getEl("s1now").textContent="🎧Listening Solfeggio — Rendering...";
+  const r=rat(),sec=eDur(s1Trk),oc=new OfflineAudioContext(2,Math.ceil(sec*48000),48000);
+  routeM(oc,s1Trk.buf,r,0,sec,0,0);
+  s1B=await oc.startRendering();s1Off=0;updS1Bar();
+  const sel=getEl("sol"),lbl=sel.options[sel.selectedIndex].text;
+  getEl("s1now").textContent="🎧Listening Solfeggio — Ready ("+lbl+")";
+}
+async function playS1(){
+  if(!s1Trk)return;
+  if(!s1B)await renS1();
+  if(!s1B)return;
+  stopS1();const c=ac();s1Src=c.createBufferSource();s1Src.buffer=s1B;s1Src.connect(c.destination);
+  s1T0=c.currentTime-s1Off;s1Src.start(0,s1Off);
+  s1Tmr=setInterval(()=>{s1Off=c.currentTime-s1T0;if(s1Off>=s1B.duration){stopS1();s1Off=0;}updS1Bar();},120);
+}
+function jumpS1(end){const curB=s1B||(s1Trk?s1Trk.buf:null);if(!curB)return;s1Off=end?Math.max(0,curB.duration-0.1):0;updS1Bar();if(s1Src)playS1();}
+function seekS1(e){const curB=s1B||(s1Trk?s1Trk.buf:null);if(!curB)return;const r=getEl("s1bar").getBoundingClientRect();s1Off=Math.max(0,Math.min(curB.duration,((e.clientX-r.left)/r.width)*curB.duration));updS1Bar();if(s1Src)playS1();}
+function remS1(){stopS1();s1Trk=null;s1B=null;s1Off=0;getEl("s1slot").innerHTML="";getEl("s1now").textContent="🎧Listening Solfeggio";updS1Bar();}
+function startDragS1(e){e.stopPropagation();dragS1=true;}
+window.addEventListener("mousemove",e=>{if(dragS1){const curB=s1B||(s1Trk?s1Trk.buf:null);if(curB){const r=getEl("s1bar").getBoundingClientRect();s1Off=Math.max(0,Math.min(curB.duration,((e.clientX-r.left)/r.width)*curB.duration));updS1Bar();}}});
+window.addEventListener("mouseup",()=>{if(dragS1){dragS1=false;if(s1Src)playS1();}});
+</script>
+
+
