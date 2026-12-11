@@ -269,6 +269,36 @@ window.stopLayerMix=()=>{ykMixNodes.forEach(n=>{try{n.stop();}catch(e){}});ykMix
 window.pauseLayerMix=()=>{if(ykMixCtx&&ykMixCtx.state==="running")ykMixCtx.suspend();clearInterval(ykTimer);};
 window.playLayerMix=async()=>{if(!ykSubBuf&&!ykTrkBuf)return;if(!ykMixCtx)ykMixCtx=new(window.AudioContext||window.webkitAudioContext)();if(ykMixCtx.state==="suspended"){await ykMixCtx.resume();return;}stopLayerMix();if(ykTrkBuf){const s1=ykMixCtx.createBufferSource(),g1=ykMixCtx.createGain();s1.buffer=ykTrkBuf;g1.gain.value=0.85;s1.connect(g1);g1.connect(ykMixCtx.destination);s1.start(0);ykMixNodes.push(s1);}if(ykSubBuf){const s2=ykMixCtx.createBufferSource(),g2=ykMixCtx.createGain();s2.buffer=ykSubBuf;g2.gain.value=0.45;s2.connect(g2);g2.connect(ykMixCtx.destination);s2.start(0);ykMixNodes.push(s2);}const dur=Math.max(ykTrkBuf?ykTrkBuf.duration:0,ykSubBuf?ykSubBuf.duration:0);ykT0=Date.now();ykTimer=setInterval(()=>{const p=Math.min(100,((Date.now()-ykT0)/1000/dur)*100);const f=document.getElementById("ykDolphinFill");if(f)f.style.width=p+"%";if(p>=100)clearInterval(ykTimer);},100);};
 </script>
+<script>
+window.addEventListener("load", function(){
+  window.activeSendStep = 1;
+  const stepBtns = Array.from(document.querySelectorAll("button")).filter(b => /^Step\s*[1-4]$/i.test(b.textContent.trim()));
+  if(!stepBtns.length) return;
+
+  function paintStepBtns(activeNum){
+    window.activeSendStep = activeNum;
+    stepBtns.forEach(btn => {
+      const num = parseInt(btn.textContent.replace(/\D/g, ""), 10);
+      const on = (num === activeNum);
+      btn.style.setProperty("background", on ? "linear-gradient(145deg,#29f5e7,#00b8ac)" : "linear-gradient(145deg,#36113e,#1b0720)", "important");
+      btn.style.setProperty("color", on ? "#000000" : "#00E5D6", "important");
+      btn.style.setProperty("border", "2px solid #00E5D6", "important");
+      btn.style.setProperty("box-shadow", on ? "0 0 16px rgba(0,229,214,0.85)" : "none", "important");
+    });
+  }
+
+  stepBtns.forEach(btn => {
+    const num = parseInt(btn.textContent.replace(/\D/g, ""), 10);
+    btn.onclick = function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      paintStepBtns(num);
+    };
+  });
+
+  paintStepBtns(1);
+});
+</script>
 
 <script>
   const HEX=["#B4182F","#ff6800","#ffff00","#077C03","#0073cf","#560591","#C57BFA"];
@@ -831,7 +861,6 @@ window.stopLayerMix=()=>{ykMixNodes.forEach(n=>{try{n.stop();}catch(e){}});ykMix
 window.pauseLayerMix=()=>{if(ykMixCtx&&ykMixCtx.state==="running")ykMixCtx.suspend();clearInterval(ykTimer);};
 window.playLayerMix=async()=>{if(!ykSubBuf&&!ykTrkBuf)return;if(!ykMixCtx)ykMixCtx=new(window.AudioContext||window.webkitAudioContext)();if(ykMixCtx.state==="suspended"){await ykMixCtx.resume();return;}stopLayerMix();if(ykTrkBuf){const s1=ykMixCtx.createBufferSource(),g1=ykMixCtx.createGain();s1.buffer=ykTrkBuf;g1.gain.value=0.85;s1.connect(g1);g1.connect(ykMixCtx.destination);s1.start(0);ykMixNodes.push(s1);}if(ykSubBuf){const s2=ykMixCtx.createBufferSource(),g2=ykMixCtx.createGain();s2.buffer=ykSubBuf;g2.gain.value=0.45;s2.connect(g2);g2.connect(ykMixCtx.destination);s2.start(0);ykMixNodes.push(s2);}const dur=Math.max(ykTrkBuf?ykTrkBuf.duration:0,ykSubBuf?ykSubBuf.duration:0);ykT0=Date.now();ykTimer=setInterval(()=>{const p=Math.min(100,((Date.now()-ykT0)/1000/dur)*100);const f=document.getElementById("ykDolphinFill");if(f)f.style.width=p+"%";if(p>=100)clearInterval(ykTimer);},100);};
 </script>
-
 
 
 
