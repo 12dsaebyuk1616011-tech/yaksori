@@ -530,112 +530,7 @@ window.addEventListener("mouseup",()=>{if(dragS1){dragS1=false;if(s1Src)playS1()
     document.body.appendChild(m);
   }
 })();
-let ykDropTarget = "sub", ykSubBuf = null, ykTrkBuf = null, ykMixCtx = null, ykMixNodes = [];
-window.openYkDrop = function(target){
-  ykDropTarget = target;
-  document.getElementById("ykDropTitle").textContent = target === "sub" ? "🎙️ Upload Chant (1F Subliminal Layer)" : "💿 Upload Album or Track (2F Main Layer)";
-  document.getElementById("ykDropMainTxt").textContent = target === "sub" ? "DRAG & DROP YOUR SUBLIMINAL CHANT WAV HERE" : "DRAG & DROP YOUR ALBUM OR TRACK AUDIO HERE";
-  document.getElementById("ykDropModal").style.display = "flex";
-};
-window.handleYkDrop = function(e){
-  e.preventDefault();
-  if(e.dataTransfer && e.dataTransfer.files[0]) loadYkLayerFile(e.dataTransfer.files[0]);
-};
-window.loadYkLayerFile = async function(f){
-  if(!f) return;
-  if(!ykMixCtx) ykMixCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const arr = await f.arrayBuffer();
-  const buf = await ykMixCtx.decodeAudioData(arr);
-  if(ykDropTarget === "sub"){
-    ykSubBuf = buf;
-    document.getElementById("ykSubName").textContent = "✅ " + f.name + ` (${buf.duration.toFixed(1)}s)`;
-    const b = document.getElementById("ykSubBar");
-    b.style.background = "linear-gradient(90deg,#7c298f,#cb00fa)"; b.style.borderStyle = "solid";
-    b.textContent = "1F Subliminal Active: " + f.name;
-  } else {
-    ykTrkBuf = buf;
-    document.getElementById("ykTrkName").textContent = "✅ " + f.name + ` (${buf.duration.toFixed(1)}s)`;
-    const b = document.getElementById("ykTrkBar");
-    b.style.background = "linear-gradient(90deg,#00b8ac,#00E5D6)"; b.style.color = "#000000"; b.style.fontWeight = "900"; b.style.borderStyle = "solid";
-    b.textContent = "2F Track/Album Active: " + f.name;
-  }
-  document.getElementById("ykDropModal").style.display = "none";
-  document.getElementById("ykMixStatus").textContent = "Layer Loaded — Ready to Render A + B";
-};
-window.stopLayerMix = function(){
-  ykMixNodes.forEach(n => { try{ n.stop(); }catch(e){} });
-  ykMixNodes = [];
-  document.getElementById("ykMixStatus").textContent = "⏹ Stopped";
-};
-window.pauseLayerMix = function(){
-  if(ykMixCtx && ykMixCtx.state === "running"){ ykMixCtx.suspend(); document.getElementById("ykMixStatus").textContent = "⏸ Paused"; }
-};
-window.playLayerMix = async function(){
-  if(!ykSubBuf && !ykTrkBuf){ document.getElementById("ykMixStatus").textContent = "⚠️ Upload Chant (1F) or Album/Track (2F) first!"; return; }
-  if(!ykMixCtx) ykMixCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if(ykMixCtx.state === "suspended"){ await ykMixCtx.resume(); document.getElementById("ykMixStatus").textContent = "▶️ Playing A + B Layered Mix..."; return; }
-  stopLayerMix();
-  if(ykTrkBuf){
-    const s1 = ykMixCtx.createBufferSource(); s1.buffer = ykTrkBuf;
-    const g1 = ykMixCtx.createGain(); g1.gain.value = 0.85;
-    s1.connect(g1); g1.connect(ykMixCtx.destination); s1.start(0); ykMixNodes.push(s1);
-  }
-  if(ykSubBuf){
-    const s2 = ykMixCtx.createBufferSource(); s2.buffer = ykSubBuf;
-    const g2 = ykMixCtx.createGain(); g2.gain.value = 0.45;
-    s2.connect(g2); g2.connect(ykMixCtx.destination); s2.start(0); ykMixNodes.push(s2);
-  }
-  document.getElementById("ykMixStatus").textContent = "🎧 Playing Rendered 1F Subliminal + 2F Track Together!";
-};
-window.renderTwoLayers = function(){
-  if(!ykSubBuf && !ykTrkBuf){ document.getElementById("ykMixStatus").textContent = "⚠️ Load 1F Chant & 2F Track first!"; return; }
-  document.getElementById("ykMixStatus").textContent = "✨ Rendering 1F + 2F Master Layer...";
-  setTimeout(() => playLayerMix(), 300);
-};
-(function(){
-  const allDivs = Array.from(document.querySelectorAll("div, section"));
-  let step4 = allDivs.filter(d => /step\s*4|4\.\s*subliminal|subliminal/i.test(d.textContent) && d.offsetHeight > 60 && d.offsetHeight < 650).pop();
-  if(!step4) step4 = allDivs.filter(d => d.querySelector("h2,h3") && /4\.|subliminal|chant/i.test(d.querySelector("h2,h3").textContent)).pop();
-  if(!step4){ alert("Step 4 박스를 찾지 못했습니다. Step 4 제목 문구를 알려주세요!"); return; }
 
-  step4.style.minHeight = (step4.offsetHeight + 96) + "px";
-  const hdr = step4.querySelector("h2,h3,.sh") || step4.firstElementChild;
-  const bar = document.createElement("div");
-  bar.style.cssText = "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px";
-  bar.innerHTML = `<h2 style="margin:0;font-size:21px;font-weight:900;color:#000000">Step 4. Subliminal &amp; Album Multi-Layer Timeline</h2>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <button onclick="openYkDrop('sub')" style="background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:12px;padding:9px 15px;font-size:15px;font-weight:900;cursor:pointer">🎙️ Upload Chant</button>
-      <button onclick="openYkDrop('trk')" style="background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:12px;padding:9px 15px;font-size:15px;font-weight:900;cursor:pointer">💿 Upload Album or Track</button>
-      <button onclick="renderTwoLayers()" style="background:linear-gradient(145deg,#38fff0,#00c9b7);color:#000000;border:2px solid #FFFFFF;border-radius:12px;padding:9px 16px;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 0 14px rgba(0,229,214,.6)">✨ Render A + B Together</button>
-    </div>`;
-  if(hdr && hdr.parentElement === step4) hdr.replaceWith(bar); else step4.prepend(bar);
-
-  const wrap = document.createElement("div");
-  wrap.id = "ykMultiWrap";
-  wrap.style.cssText = "display:flex;flex-direction:column;gap:12px;margin-top:10px;padding:14px;background:#260B2C;border:2px solid #00E5D6;border-radius:14px;min-height:240px;justify-content:center";
-  wrap.innerHTML = `
-    <div style="border:2px solid #00E5D6;border-radius:12px;padding:10px 14px;background:#15051a">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <span style="color:#00E5D6;font-size:15px;font-weight:900">2F · Track or Album Timeline (Main Music Layer)</span>
-        <span id="ykTrkName" style="color:#FFFFFF;font-size:14px;font-weight:700">Empty — Click "Upload Album or Track"</span>
-      </div>
-      <div id="ykTrkBar" onclick="openYkDrop('trk')" style="cursor:pointer;height:44px;border-radius:9px;background:rgba(174,115,148,0.22);border:1.5px dashed #AE7394;display:flex;align-items:center;padding:0 12px;color:#FFFFFF;font-size:14px">Click or Drop Main Album / Track Here</div>
-    </div>
-    <div style="border:2px solid #CB00FA;border-radius:12px;padding:10px 14px;background:#15051a">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-        <span style="color:#f29eff;font-size:15px;font-weight:900">1F · Subliminal Timeline (Bottom Sacred Chant Layer)</span>
-        <span id="ykSubName" style="color:#FFFFFF;font-size:14px;font-weight:700">Empty — Click "Upload Chant"</span>
-      </div>
-      <div id="ykSubBar" onclick="openYkDrop('sub')" style="cursor:pointer;height:44px;border-radius:9px;background:rgba(203,0,250,0.22);border:1.5px dashed #CB00FA;display:flex;align-items:center;padding:0 12px;color:#FFFFFF;font-size:14px">Click or Drop 444Hz/528Hz Subliminal Chant Here</div>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px">
-      <button onclick="playLayerMix()" style="background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:10px;padding:8px 16px;font-size:15px;font-weight:900;cursor:pointer">▶ PLAY A+B MIX</button>
-      <button onclick="pauseLayerMix()" style="background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:10px;padding:8px 16px;font-size:15px;font-weight:900;cursor:pointer">⏸ PAUSE</button>
-      <button onclick="stopLayerMix()" style="background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:10px;padding:8px 16px;font-size:15px;font-weight:900;cursor:pointer">⏹ STOP</button>
-      <span id="ykMixStatus" style="color:#00E5D6;font-size:15px;font-weight:900">Ready to Layer A + B</span>
-    </div>`;
-  step4.appendChild(wrap);
-})();
 (function(){
   /* 1. ✨ 이모지 제거 & 위쪽 Rendering 버튼도 A+B 동시 합주 연결 */
   document.querySelectorAll("button").forEach(b => {
@@ -822,11 +717,6 @@ window.renderTwoLayers = function(){
   document.body.appendChild(m);
 })();
 
-let ykDropTarget="sub",ykSubBuf=null,ykTrkBuf=null,ykMixCtx=null,ykMixNodes=[],ykTimer=null,ykT0=0;
-window.openYkDrop=t=>{ykDropTarget=t;document.getElementById("ykDropTitle").textContent=t==="sub"?"🎙️ Upload Chant (1F Subliminal)":"💿 Upload Album or Track (2F Main)";document.getElementById("ykDropMainTxt").textContent=t==="sub"?"DRAG & DROP YOUR SUBLIMINAL CHANT WAV HERE":"DRAG & DROP YOUR ALBUM OR TRACK AUDIO HERE";document.getElementById("ykDropModal").style.display="flex";};
-window.loadYkLayerFile=async f=>{if(!f)return;if(!ykMixCtx)ykMixCtx=new(window.AudioContext||window.webkitAudioContext)();const buf=await ykMixCtx.decodeAudioData(await f.arrayBuffer());if(ykDropTarget==="sub"){ykSubBuf=buf;const b=document.getElementById("ykSubBar");b.style.background="linear-gradient(90deg,#7c298f,#cb00fa)";b.style.borderStyle="solid";b.textContent="1F Subliminal Active: "+f.name;}else{ykTrkBuf=buf;const b=document.getElementById("ykTrkBar");b.style.background="linear-gradient(90deg,#00b8ac,#00E5D6)";b.style.color="#000000";b.style.fontWeight="900";b.style.borderStyle="solid";b.textContent="2F Track/Album Active: "+f.name;}document.getElementById("ykDropModal").style.display="none";};
-window.stopLayerMix=()=>{ykMixNodes.forEach(n=>{try{n.stop();}catch(e){}});ykMixNodes=[];clearInterval(ykTimer);const f=document.getElementById("ykDolphinFill");if(f)f.style.width="0%";};
-window.pauseLayerMix=()=>{if(ykMixCtx&&ykMixCtx.state==="running")ykMixCtx.suspend();clearInterval(ykTimer);};
 window.playLayerMix=async()=>{if(!ykSubBuf&&!ykTrkBuf)return;if(!ykMixCtx)ykMixCtx=new(window.AudioContext||window.webkitAudioContext)();if(ykMixCtx.state==="suspended"){await ykMixCtx.resume();return;}stopLayerMix();if(ykTrkBuf){const s1=ykMixCtx.createBufferSource(),g1=ykMixCtx.createGain();s1.buffer=ykTrkBuf;g1.gain.value=0.85;s1.connect(g1);g1.connect(ykMixCtx.destination);s1.start(0);ykMixNodes.push(s1);}if(ykSubBuf){const s2=ykMixCtx.createBufferSource(),g2=ykMixCtx.createGain();s2.buffer=ykSubBuf;g2.gain.value=0.45;s2.connect(g2);g2.connect(ykMixCtx.destination);s2.start(0);ykMixNodes.push(s2);}const dur=Math.max(ykTrkBuf?ykTrkBuf.duration:0,ykSubBuf?ykSubBuf.duration:0);ykT0=Date.now();ykTimer=setInterval(()=>{const p=Math.min(100,((Date.now()-ykT0)/1000/dur)*100);const f=document.getElementById("ykDolphinFill");if(f)f.style.width=p+"%";if(p>=100)clearInterval(ykTimer);},100);};
 window.renderTwoLayers=()=>playLayerMix();
 (function(){
@@ -854,14 +744,13 @@ window.renderTwoLayers=()=>playLayerMix();
   m.innerHTML = `<div onclick="event.stopPropagation()" style="width:660px;max-width:92vw;background:#AE7394;border:3px solid #00E5D6;border-radius:20px;padding:26px;color:#000;box-shadow:0 0 36px rgba(0,229,214,.6)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h2 id="ykDropTitle" style="margin:0;font-size:21px;font-weight:900">Upload Audio</h2><button onclick="document.getElementById('ykDropModal').style.display='none'" style="background:#00E5D6;border:none;border-radius:8px;padding:6px 12px;font-weight:900;cursor:pointer">✕</button></div><div onclick="document.getElementById('ykDropInp').click()" ondragover="event.preventDefault()" ondrop="event.preventDefault();if(event.dataTransfer.files[0])loadYkLayerFile(event.dataTransfer.files[0])" style="border:3px dashed #00E5D6;background:#260B2C;border-radius:16px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;color:#fff"><div id="ykDropMainTxt" style="font-size:21px;font-weight:900;color:#fff">DRAG &amp; DROP YOUR AUDIO FILE HERE</div><div style="font-size:15px;color:#00E5D6;margin-top:8px">(Click or Drop .WAV / .M4A / .MP3)</div><input type="file" id="ykDropInp" accept="audio/*" style="display:none" onchange="loadYkLayerFile(this.files[0])"/></div></div>`;
   document.body.appendChild(m);
 })();
-let ykDropTarget="sub",ykSubBuf=null,ykTrkBuf=null,ykMixCtx=null,ykMixNodes=[],ykTimer=null,ykT0=0;
+var ykDropTarget="sub",ykSubBuf=null,ykTrkBuf=null,ykMixCtx=null,ykMixNodes=[],ykTimer=null,ykT0=0;
 window.openYkDrop=t=>{ykDropTarget=t;document.getElementById("ykDropTitle").textContent=t==="sub"?"🎙️ Upload Chant (1F Subliminal)":"💿 Upload Album or Track (2F Main)";document.getElementById("ykDropMainTxt").textContent=t==="sub"?"DRAG & DROP YOUR SUBLIMINAL CHANT WAV HERE":"DRAG & DROP YOUR ALBUM OR TRACK AUDIO HERE";document.getElementById("ykDropModal").style.display="flex";};
 window.loadYkLayerFile=async f=>{if(!f)return;if(!ykMixCtx)ykMixCtx=new(window.AudioContext||window.webkitAudioContext)();const buf=await ykMixCtx.decodeAudioData(await f.arrayBuffer());if(ykDropTarget==="sub"){ykSubBuf=buf;const b=document.getElementById("ykSubBar");b.style.background="linear-gradient(90deg,#7c298f,#cb00fa)";b.style.borderStyle="solid";b.textContent="1F Subliminal Active: "+f.name;}else{ykTrkBuf=buf;const b=document.getElementById("ykTrkBar");b.style.background="linear-gradient(90deg,#00b8ac,#00E5D6)";b.style.color="#000";b.style.fontWeight="900";b.style.borderStyle="solid";b.textContent="2F Track/Album Active: "+f.name;}document.getElementById("ykDropModal").style.display="none";};
 window.stopLayerMix=()=>{ykMixNodes.forEach(n=>{try{n.stop();}catch(e){}});ykMixNodes=[];clearInterval(ykTimer);const f=document.getElementById("ykDolphinFill");if(f)f.style.width="0%";};
 window.pauseLayerMix=()=>{if(ykMixCtx&&ykMixCtx.state==="running")ykMixCtx.suspend();clearInterval(ykTimer);};
 window.playLayerMix=async()=>{if(!ykSubBuf&&!ykTrkBuf)return;if(!ykMixCtx)ykMixCtx=new(window.AudioContext||window.webkitAudioContext)();if(ykMixCtx.state==="suspended"){await ykMixCtx.resume();return;}stopLayerMix();if(ykTrkBuf){const s1=ykMixCtx.createBufferSource(),g1=ykMixCtx.createGain();s1.buffer=ykTrkBuf;g1.gain.value=0.85;s1.connect(g1);g1.connect(ykMixCtx.destination);s1.start(0);ykMixNodes.push(s1);}if(ykSubBuf){const s2=ykMixCtx.createBufferSource(),g2=ykMixCtx.createGain();s2.buffer=ykSubBuf;g2.gain.value=0.45;s2.connect(g2);g2.connect(ykMixCtx.destination);s2.start(0);ykMixNodes.push(s2);}const dur=Math.max(ykTrkBuf?ykTrkBuf.duration:0,ykSubBuf?ykSubBuf.duration:0);ykT0=Date.now();ykTimer=setInterval(()=>{const p=Math.min(100,((Date.now()-ykT0)/1000/dur)*100);const f=document.getElementById("ykDolphinFill");if(f)f.style.width=p+"%";if(p>=100)clearInterval(ykTimer);},100);};
 </script>
-
 
 
 
