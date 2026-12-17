@@ -113,6 +113,18 @@ header .sub-copy {
   letter-spacing: 2.888px !important; /* <-- 아랫줄 자간 조절 (예: 1.80px ~ 2.35px) */
   margin-top: 4px !important;
 }
+
+/* =====================================================================
+  [NKPST] STEP 3 & STEP 1 DOLPHIN CONTAINER TIMER — 0.01px KERNING TUNER
+  어두운 컨테이너(#080112) 우측 상단 코너 발광 에메랄드(#00E5D6) 시간 표시 & 커닝 조절
+===================================================================== */
+#s3clk, #s1clk {
+  font-family: 'Orbitron', monospace !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  color: #00E5D6 !important;
+  text-shadow: 0 0 10px rgba(0, 229, 214, 0.65) !important;
+  letter-spacing: 0.46px !important; /* <-- 소수점 단위로 자간(Kerning) 조절 */
 </style>
 
 <!-- =====================================================================
@@ -179,15 +191,15 @@ header .sub-copy {
     <div class="rw">
       <select id="sol">
         <option value="00">00. Brainwave Layering: OFF — For Final Stitching</option>
-        <option value="01" selected>01. 432Hz — Deep Alto &amp; Earth Base (깊은 대지 공명 베이스)</option>
-        <option value="02">02. 432Hz + 174Hz — Stress &amp; Pain Melt (신체 긴장·통증 해방)</option>
+        <option value="01" selected>01. 432Hz — Subliminal 10X (깊은 대지 공명 베이스)</option>
+        <option value="02">02. 432Hz + 174Hz — Subliminal 10X (신체 긴장·통증 해방)</option>
         <option value="03">03. 432Hz + 396Hz — Guilt &amp; Fear Liberation (Solar Plexus Healing)</option>
         <option value="04">04. 432Hz + 417Hz — Inner Cleansing (명치·한 정화)</option>
         <option value="05">05. 444Hz — Crisp Speed &amp; C5=528Hz Base (찰진 랩·트랜스 스피드 베이스)</option>
-        <option value="06">06. 285Hz — Eye &amp; Cellular Renewal (시신경·세포·조직 재생)</option>
+        <option value="06">06. 285Hz — 시신경·모양체근·뇌척수액 재생 (세포 재생)</option>
         <option value="07A">07A. 528Hz — DNA Repair &amp; Love Harmonic (444Hz Pitch + 528Hz Layer)</option>
         <option value="07B">07B. 528Hz — Pure Harmonic Layer Only (For Pre-Tuned Tracks)</option>
-        <option value="08">08. 639Hz — Heart &amp; Connection (WE Mode) (심장 개방·관계회복)</option>
+        <option value="08">08. 639Hz — Heart &amp; Connection (아기피부: 섬유아세포) MIRACLE·관계회복</option>
         <option value="09">09. 741Hz — Intuition, Detox &amp; Clarity (목 차크라·직관력·독소 배출)</option>
         <option value="10">10. 852Hz — Spiritual Order &amp; Inner Alignment (제3의 눈·각성·내면질서)</option>
         <option value="11">11. 285Hz x 528Hz Criss-Cross (Forever Young)</option>
@@ -802,6 +814,95 @@ window.expW = async function(bits) {
   a.click();
   getEl("exm").textContent = "Exported " + bits + "-bit/48kHz WAV (" + fmt(sec) + ") with (C) & (P) 2026-Present SAEBYUK Metadata!";
 };
+
+/* =====================================================================
+  [NKPST] YAKSORI — 3-PILLAR SOUND SCIENCE ENGINE (FINAL WITH 2.0Hz GLYMPHATIC DELTA)
+  01 & 02: 432Hz + 7.83Hz 슈만 공명 + 2.0Hz 글림프(Glymphatic) 델타 수면 각인 + 216Hz 대지 서브옥타브
+===================================================================== */
+window.addSoundScience = function(oc, sec) {
+  const m = getEl("sol")?.value || "";
+  const mg = oc.createGain(), lp = oc.createBiquadFilter();
+  lp.type = "lowpass";
+  mg.gain.setValueAtTime(0.0001, 0);
+  mg.gain.linearRampToValueAtTime(0.0020, Math.min(3, sec * 0.1));
+  mg.gain.setValueAtTime(0.0020, Math.max(0, sec - 3));
+  mg.gain.linearRampToValueAtTime(0.0001, sec);
+
+  const oscs = [];
+  const addTone = (freq, panVal = 0) => {
+    const o = oc.createOscillator(), p = oc.createStereoPanner();
+    o.type = "sine"; o.frequency.value = freq; p.pan.value = panVal;
+    o.connect(p).connect(lp); oscs.push(o);
+  };
+
+  /* 1) [06. 285Hz] 시신경·모양체근(ciliary muscle)·뇌척수액(CSF) 재생 (285Hz + 570Hz + 0.15Hz 순환 펌프) */
+  if (m === "06") {
+    lp.frequency.value = 320;
+    addTone(285, -0.5); addTone(570, 0.5);
+    const lfo = oc.createOscillator(), lg = oc.createGain();
+    lfo.frequency.value = 0.15; lg.gain.value = 0.0008;
+    lfo.connect(lg).connect(mg.gain); oscs.push(lfo);
+  }
+  /* 2) [01. 432Hz & 02. 432Hz+174Hz] 서브리미널 10X 뇌 흡수 + 2.0Hz 글림프(Glymphatic) 수면 각인 공명 */
+  else if (m === "01" || m === "02") {
+    lp.frequency.value = 260;
+    addTone(432, -0.8); addTone(439.83, 0.8); addTone(434, 0.4); addTone(216, 0);
+  }
+  /* 3) [08. 639Hz (528Hz Base)] 아기피부 섬유아세포(fibroblast) 콜라겐·엘라스틴 역노화 */
+  else if (m === "08") {
+    lp.frequency.value = 340;
+    addTone(528, -0.8); addTone(529.5, 0.8); addTone(639, 0);
+  } else {
+    return;
+  }
+
+  lp.connect(mg).connect(oc.destination);
+  oscs.forEach(o => { o.start(0); o.stop(sec); });
+};
+
+const _origAddH = window.addH;
+if (typeof _origAddH === "function" && !_origAddH._scienceLinked) {
+  window.addH = function(oc, sec) {
+    _origAddH.apply(this, arguments);
+    window.addSoundScience(oc, sec);
+  };
+  window.addH._scienceLinked = true;
+}
+
+/* =====================================================================
+  [NKPST] YAKSORI — AUTO-DETECT RESTORE (HEAD + TAIL METADATA & STEP 4)
+===================================================================== */
+window.chkM = function(ab, nm) {
+  const head = new Uint8Array(ab.slice(0, 65536));
+  const tail = new Uint8Array(ab.slice(Math.max(0, ab.byteLength - 65536)));
+  let s = "";
+  for (let i = 0; i < head.length; i++) if (head[i] >= 32 && head[i] <= 126) s += String.fromCharCode(head[i]);
+  for (let i = 0; i < tail.length; i++) if (tail[i] >= 32 && tail[i] <= 126) s += String.fromCharCode(tail[i]);
+  const a = (nm + " " + s).toLowerCase();
+  const ok = /nkpst|saebyuk|432hz|444hz|528hz|639hz|285hz|174hz|396hz|417hz|741hz|852hz|963hz/.test(a);
+  setT(ok ? 1 : 0);
+  const mb = getEl("mb");
+  if (mb) mb.textContent = ok ? "Auto-Detected: Pre-Tuned (Yes)" : "Auto-Detected: Raw 440Hz (No)";
+};
+
+const _origLoadYk = window.loadYkLayerFile;
+if (typeof _origLoadYk === "function" && !_origLoadYk._chkLinked) {
+  window.loadYkLayerFile = async function(f) {
+    if (f) { const ab = await f.arrayBuffer(); window.chkM(ab, f.name); }
+    return _origLoadYk.apply(this, arguments);
+  };
+  window.loadYkLayerFile._chkLinked = true;
+}
+
+/* =====================================================================
+  [NKPST] YAKSORI — DIAMOND BASELINE INIT (STEP 3 = 0.6% / STEP 4 = 0.2%)
+===================================================================== */
+(() => {
+  const bws = getEl("bws"), bwn = getEl("bwn"), cvl = getEl("cvl");
+  if (bws) { bws.step = "0.05"; bws.value = "0.6"; }
+  if (bwn) { bwn.step = "0.05"; bwn.value = "0.6"; }
+  if (cvl) { cvl.step = "0.05"; cvl.min = "0"; cvl.value = "0.2"; }
+})();
 </script>
 
 
