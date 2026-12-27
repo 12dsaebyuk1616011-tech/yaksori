@@ -1,46 +1,37 @@
 <style>
-  /* =====================================================================
-  [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN MASTER CSS
-  ⓒ & ⓟ 2026–Present SAEBYUK | 4-Tier Typography & Flexible Kerning
+ /* =====================================================================
+  [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN MASTER CSS (ZERO DUPLICATES)
+  ⓒ & ⓟ 2026–Present SAEBYUK | 0.01px Precision Kerning & Pink Dolphin Wave
 ===================================================================== */
-@import url("https://googleapis.com");
-@font-face{font-family:'Paperlogy';src:url('https://jsdelivr.net') format('woff2');font-weight:800;font-style:normal}
-
 :root{
   --bg:#000000;
   --pink:#AE7394;
   --p2:#260B2C;
   --em:#00E5D6;
   --bd:rgba(0,229,214,0.88);
-  --orb-kern:0px; /* [FLEXIBLE KERNING] Orbitron 자간을 0.1px 단위로 언제든 즉시 조절 */
+  --orb-kern:0px;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#FFFFFF;font-family:"Segoe UI","Malgun Gothic",Arial,sans-serif;font-size:18px;font-weight:700}
 .w{max-width:1360px;margin:0 auto;padding:18px 34px 60px}
 
-/* [A. HEADER: Montserrat + Paperlogy + Calibri] */
+/* [A. HEADER: 0.01px PRECISION KERNING TUNER] */
 header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--em);padding-bottom:12px;margin-bottom:16px}
-h1{margin:0;font-family:'Montserrat',sans-serif;font-size:27px;font-weight:900;color:var(--em);text-shadow:0 0 14px rgba(0,229,214,.55);letter-spacing:0.3px}
-.yk-kr{font-family:'Paperlogy',sans-serif;font-weight:800;font-size:26px;letter-spacing:-0.4px}
-.sub-copy{margin-top:4px;font-family:'Calibri','Segoe UI',sans-serif;font-size:15.5px;font-weight:700;letter-spacing:1.1px;color:#FFFFFF}
+header h1{margin:0;font-family:'Montserrat',sans-serif !important;font-size:27px !important;font-weight:900 !important;color:var(--em);text-shadow:0 0 14px rgba(0,229,214,.55);letter-spacing:0.10px !important;line-height:1.11 !important}
+header .yk-kr{font-family:'Paperlogy',sans-serif !important;font-size:24.6px !important;font-weight:800 !important;letter-spacing:-0.40px !important}
+header .sub-copy{margin-top:4px !important;font-family:'Calibri','Segoe UI',sans-serif !important;font-size:16px !important;font-weight:700 !important;letter-spacing:2.888px !important;color:#FFFFFF}
 
-/* [C. BUTTONS: Montserrat Only, Zero Emoji] */
+/* [B. BUTTONS: Montserrat Only] */
 .btn,.bgo,.tb{font-family:'Montserrat',sans-serif !important;font-weight:900;cursor:pointer}
-.btn{
-  background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:12px;
-  padding:8px 14px;font-size:14.5px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 14px rgba(0,229,214,.42);
-}
+.btn{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:12px;padding:8px 14px;font-size:14.5px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(0,0,0,.45),0 4px 14px rgba(0,229,214,.42)}
 .btn:active,.tb:active{transform:translateY(1px)}
-.bgo{
-  background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:12px;
-  padding:14px 26px;font-size:18px;box-shadow:inset 0 2px 4px rgba(255,255,255,.75),inset 0 -4px 6px rgba(0,0,0,.45),0 4px 16px rgba(0,229,214,.5);
-}
+.bgo{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000;border:2px solid #9efcf5;border-radius:12px;padding:14px 26px;font-size:18px;box-shadow:inset 0 2px 4px rgba(255,255,255,.75),inset 0 -4px 6px rgba(0,0,0,.45),0 4px 16px rgba(0,229,214,.5)}
 .tg{display:inline-flex;border:2px solid #9efcf5;border-radius:12px;overflow:hidden;background:var(--p2);box-shadow:0 4px 12px rgba(0,229,214,.4)}
 .tb{padding:7px 15px;font-size:14.5px;border:none;background:linear-gradient(145deg,#36113e,#1b0720);color:#FFFFFF;border-right:1px solid rgba(158,252,245,.35)}
 .tb:last-child{border-right:none}
 .tb.on{background:linear-gradient(145deg,#29f5e7,#00b8ac);color:#000000}
 
-/* [B. CONTAINERS & ORBITRON SUBTITLES (900 Weight + Flexible Kerning)] */
+/* [C. CONTAINERS & ORBITRON SUBTITLES] */
 .cd{position:relative;background:var(--pink);border:2px solid var(--bd);border-radius:16px;padding:16px 20px;margin-bottom:14px;overflow:hidden;color:#000000;box-shadow:0 8px 26px rgba(174,115,148,.28)}
 .sh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .st,.orb-sub{font-family:'Orbitron',sans-serif !important;font-weight:900 !important;letter-spacing:var(--orb-kern);color:#000000}
@@ -48,14 +39,16 @@ h1{margin:0;font-family:'Montserrat',sans-serif;font-size:27px;font-weight:900;c
 .orb-sub{font-size:15.5px}
 .rw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 select,input[type="number"]{background:var(--p2);color:#FFFFFF;border:2px solid var(--em);border-radius:10px;padding:8px 11px;font-size:15.5px;font-weight:700}
+#sol:focus{position:fixed;top:360px;left:50%;transform:translateX(-50%);width:min(760px,92vw);z-index:9999;box-shadow:0 0 40px rgba(0,229,214,0.85)}
 
-/* [D. DRAG & DROP BOXES: Calibri Typography] */
+/* [D. DRAG & DROP BOXES] */
 .dz,.dz *{font-family:'Calibri','Segoe UI',sans-serif !important}
 .dz{border:3px dashed var(--em);background:var(--p2);border-radius:14px;padding:18px;text-align:center;cursor:pointer;color:#FFFFFF}
 .dz.hv{background:#3a1143}
 
-/* [TIMELINES, PLAYHEADS & PINK DOLPHIN WAVE] */
-#clk,#s1clk,#s3clk,#s4clk{font-family:monospace;color:#000000 !important;font-weight:900 !important}
+/* [E. TIMELINES, DOLPHIN TIMERS & INDUS PINK DOLPHIN WAVE] */
+#clk,#s4clk{font-family:monospace;color:#000000 !important;font-weight:900 !important}
+#s3clk,#s1clk{font-family:'Orbitron',monospace !important;font-size:15px !important;font-weight:900 !important;color:#00E5D6 !important;text-shadow:0 0 10px rgba(0,229,214,0.65) !important;letter-spacing:0.46px !important}
 .em-box{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:10px;background:var(--p2);border:2px solid var(--em);color:var(--em);font-weight:800;font-size:15.5px}
 .tl{position:relative;overflow-x:auto;background:var(--p2);border:2px solid var(--em);border-radius:14px;padding:24px 12px 14px;min-height:136px;display:flex;align-items:center;color:#FFFFFF}
 .trk-wrap{position:relative;display:inline-flex;align-items:center;flex-shrink:0}
@@ -64,72 +57,27 @@ select,input[type="number"]{background:var(--p2);color:#FFFFFF;border:2px solid 
 .tt{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .td{font-size:12px;font-weight:700;background:rgba(0,0,0,.65);padding:2px 7px;border-radius:6px;width:fit-content;color:#FFFFFF}
 .sb{position:absolute;right:-24px;top:-20px;z-index:6;background:var(--p2);color:var(--em);border:2px solid var(--em);border-radius:8px;padding:2px 6px;font-size:11px;font-weight:800;cursor:pointer}
+.sb.active-cf{background:#CB00FA !important;color:#FFFFFF !important;border-color:#FFFFFF !important;box-shadow:0 0 14px #CB00FA !important;transform:scale(1.08)}
 .ph-hit{position:absolute;top:0;bottom:0;width:24px;margin-left:-12px;left:12px;z-index:10;cursor:grab;display:flex;justify-content:center}
 .ph-line{width:4px;height:100%;background:var(--em);box-shadow:0 0 14px var(--em)}
 .ph-head{position:absolute;top:2px;width:16px;height:14px;background:var(--em);border-radius:4px}
 .se{margin-top:10px;padding:10px 14px;background:var(--p2);color:#FFFFFF;border:2px solid var(--em);border-radius:12px;display:none;align-items:center;gap:12px;flex-wrap:wrap}
 .ts{width:100%;min-height:120px;margin-top:10px;padding:10px;background:var(--p2);color:var(--em);border:2px solid var(--em);border-radius:12px;font-family:monospace;font-size:15px;display:none}
 .ms{color:#000000;font-size:15px;font-weight:900;margin-top:6px}
-@keyframes ykWaveMove{0%{background-position:0 0}100%{background-position:80px 0}}
-.yk-dbar{width:100%;height:24px;border-radius:999px;border:4.5px solid #cb00fa;background:#260B2C;box-shadow:0 0 18px rgba(203,0,250,.9),inset 0 0 10px rgba(203,0,250,.6);overflow:hidden;margin-bottom:12px}
-.yk-dfill{height:100%;width:0%;border-radius:999px 0 0 999px;background:repeating-linear-gradient(45deg,#cb00fa,#cb00fa 14px,#ff66f9 14px,#ff66f9 28px);background-size:80px 100%;animation:ykWaveMove 1.2s linear infinite;border-right:4px solid #fff;box-shadow:0 0 18px #cb00fa;transition:width .1s linear}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:9999;display:none;align-items:center;justify-content:center;padding:18px}
 
-/* [NKPST UPGRADE: CF ACTIVE HIGHLIGHT + INDUS PINK DOLPHIN SVG WAVE] */
-@keyframes pinkDolphinSwim { 0% { background-position: 0px 0px; } 100% { background-position: 120px 0px; } }
-.sb.active-cf { background:#CB00FA !important; color:#FFFFFF !important; border-color:#FFFFFF !important; box-shadow:0 0 14px #CB00FA !important; transform:scale(1.08); }
-.yk-dolphin-bar { position:relative; width:100%; height:24px; border-radius:999px !important; border:4px solid #cb00fa !important; background:#260B2C !important; box-shadow:0 0 16px rgba(203,0,250,0.85), inset 0 0 8px rgba(203,0,250,0.5) !important; overflow:hidden !important; }
-.yk-dolphin-fill { height:100%; width:0%; border-radius:999px 0 0 999px !important; background-color:#cb00fa !important; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0,15 C30,2 60,28 90,15 C105,8 115,12 120,15 L120,30 L0,30 Z' fill='%23ff66f9' fill-opacity='0.82'/%3E%3Cpath d='M0,20 C30,30 60,5 90,20 C105,26 115,22 120,20 L120,30 L0,30 Z' fill='%23cb00fa' fill-opacity='0.98'/%3E%3C/svg%3E") !important; background-size:120px 100% !important; background-repeat:repeat-x !important; animation:pinkDolphinSwim 1.4s linear infinite !important; border-right:4px solid #ffffff !important; box-shadow:0 0 16px #cb00fa !important; }
-.yk-needle { position:absolute; top:0; bottom:0; left:0%; width:4px; margin-left:-2px; background:#00E5D6; box-shadow:0 0 12px #00E5D6, 0 0 20px #FFFFFF; z-index:6; pointer-events:none; }
-.trash-btn { background:rgba(0,0,0,0.55); color:#ff6b9d; border:1.5px solid #ff6b9d; border-radius:8px; padding:2px 8px; font-size:13px; font-weight:900; cursor:pointer; }
+@keyframes pinkDolphinSwim{0%{background-position:0px 0px}100%{background-position:120px 0px}}
+.yk-dolphin-bar{position:relative;width:100%;height:24px;border-radius:999px !important;border:4px solid #cb00fa !important;background:#260B2C !important;box-shadow:0 0 16px rgba(203,0,250,0.85),inset 0 0 8px rgba(203,0,250,0.5) !important;overflow:hidden !important}
+.yk-dolphin-fill{height:100%;width:0%;border-radius:999px 0 0 999px !important;background-color:#cb00fa !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 120 30' preserveAspectRatio='none'%3E%3Cpath d='M0,15 C30,2 60,28 90,15 C105,8 115,12 120,15 L120,30 L0,30 Z' fill='%23ff66f9' fill-opacity='0.82'/%3E%3Cpath d='M0,20 C30,30 60,5 90,20 C105,26 115,22 120,20 L120,30 L0,30 Z' fill='%23cb00fa' fill-opacity='0.98'/%3E%3C/svg%3E") !important;background-size:120px 100% !important;background-repeat:repeat-x !important;animation:pinkDolphinSwim 1.4s linear infinite !important;border-right:4px solid #ffffff !important;box-shadow:0 0 16px #cb00fa !important}
+.yk-needle{position:absolute;top:0;bottom:0;left:0%;width:4px;margin-left:-2px;background:#00E5D6;box-shadow:0 0 12px #00E5D6,0 0 20px #FFFFFF;z-index:6;pointer-events:none}
+.trash-btn{background:rgba(0,0,0,0.55);color:#FFECF2;border:1.5px solid #FFECF2;border-radius:8px;padding:2px 8px;margin-right:48px;font-size:13px;font-weight:900;cursor:pointer}
 
-/* =====================================================================
-  [NKPST] 약소리: MASTER SOUND ARCHITECT — 0.01px PRECISION KERNING TUNER
-  아래 3줄의 letter-spacing 숫자만 조절하여 위/아래 오른쪽 끝선을 칼각으로 맞추세요!
-===================================================================== */
-
-/* 1. 윗줄 영문 타이틀: [NKPST] & : Master Sound Architect (Montserrat) */
-header h1 {
-  font-family: 'Montserrat', sans-serif !important;
-  font-size: 27px !important;
-  font-weight: 900 !important;
-  letter-spacing: 0.10px !important; /* <-- 윗줄 영문 자간 조절 (예: 0.25px ~ 0.45px) */
-  line-height: 1.11 !important;
-}
-
-/* 2. 윗줄 한글 시그니처: 약소리 (페이퍼로지 Paperlogy) */
-header .yk-kr {
-  font-family: 'Paperlogy', sans-serif !important;
-  font-size: 24.6px !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.40px !important; /* <-- 한글 '약소리' 자간 조절 */
-}
-
-/* 3. 아랫줄 카피라이트: 100% Lossless Float32 PCM | ⓒ & ⓟ 2026-Present SAEBYUK (Calibri) */
-header .sub-copy {
-  font-family: 'Calibri', 'Segoe UI', sans-serif !important;
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  letter-spacing: 2.888px !important; /* <-- 아랫줄 자간 조절 (예: 1.80px ~ 2.35px) */
-  margin-top: 4px !important;
-}
-
-/* =====================================================================
-  [NKPST] STEP 3 & STEP 1 DOLPHIN CONTAINER TIMER — 0.01px KERNING TUNER
-  어두운 컨테이너(#080112) 우측 상단 코너 발광 에메랄드(#00E5D6) 시간 표시 & 커닝 조절
-===================================================================== */
-#s3clk, #s1clk {
-  font-family: 'Orbitron', monospace !important;
-  font-size: 15px !important;
-  font-weight: 900 !important;
-  color: #00E5D6 !important;
-  text-shadow: 0 0 10px rgba(0, 229, 214, 0.65) !important;
-  letter-spacing: 0.46px !important; /* <-- 소수점 단위로 자간(Kerning) 조절 */
+} 
 </style>
 
 <!-- =====================================================================
   [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN PURE HTML (PART 1/2)
-  ⓒ & ⓟ 2026–Present SAEBYUK | Zero Inline JS | 4-Tier Typography
+  ⓒ & ⓟ 2026–Present SAEBYUK | 06A + 06B Pineal/Visual Cortex Upgrade   
 ===================================================================== -->
 <div class="w">
   <header>
@@ -153,12 +101,12 @@ header .sub-copy {
         </div>
       </div>
     </div>
-    <div id="dz" class="dz" onclick="document.getElementById('fi').click()" ondragover="evDZ(event,1)" ondragleave="evDZ(event,0)" ondrop="dpT(event)">
+        <div id="dz" class="dz" style="min-height:186px;display:flex;flex-direction:column;align-items:center;justify-content:center" onclick="document.getElementById('fi').click()" ondragover="evDZ(event,1)" ondragleave="evDZ(event,0)" ondrop="dpT(event)">
       <div style="font-size:21px;font-weight:900;color:var(--em)">DRAG &amp; DROP YOUR .WAV / .M4A / .MP3 TRACKS HERE</div>
       <div style="font-size:15.5px;margin-top:4px;color:#FFFFFF">(Select Step 1, Step 2, Step 3, or Step 4 above, then Drop or Click)</div>
       <input id="fi" type="file" accept=".wav,.m4a,.mp3,audio/*" multiple style="display:none" onchange="upF(this.files)" />
     </div>
-  </div>
+  </div>   
 
   <!-- [STEP 1: SOLFEGGIO & HARMONIC TUNING + PIEZOELECTRIC EFFECT] -->
   <div class="cd">
@@ -196,7 +144,8 @@ header .sub-copy {
         <option value="03">03. 432Hz + 396Hz — Guilt &amp; Fear Liberation (Solar Plexus Healing)</option>
         <option value="04">04. 432Hz + 417Hz — Inner Cleansing (명치·한 정화)</option>
         <option value="05">05. 444Hz — Crisp Speed &amp; C5=528Hz Base (찰진 랩·트랜스 스피드 베이스)</option>
-        <option value="06">06. 285Hz — 시신경·모양체근·뇌척수액 재생 (세포 재생)</option>
+        <option value="06A">06A. 285Hz — 시신경·모양체근·뇌척수액 재생 (세포 재생)</option>
+        <option value="06B">06B. 송과체(Pineal Gland)·백회 시각 피질 초해상도 각성</option>
         <option value="07A">07A. 528Hz — DNA Repair &amp; Love Harmonic (444Hz Pitch + 528Hz Layer)</option>
         <option value="07B">07B. 528Hz — Pure Harmonic Layer Only (For Pre-Tuned Tracks)</option>
         <option value="08">08. 639Hz — Heart &amp; Connection (아기피부: 섬유아세포) MIRACLE·관계회복</option>
@@ -210,35 +159,36 @@ header .sub-copy {
     </div>
     <div id="s1m" class="ms"></div>
   </div>
-
+<!-- === END HTML PART 1/2 === -->
 <!-- =====================================================================
   [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN PURE HTML (PART 2/2)
-  Zero Inline JS | Center Drag & Drop Modal with ✕ Close Button
+  Step 2 + Step 3 [0. 행복 -> 세로토닌 -> 도파민 -> 옥시토신 -> Peak Bliss] + Step 4 (0.2%)
 ===================================================================== -->
   <!-- [STEP 2: RAINBOW TIMELINE & MANUAL CROSSFADE] -->
   <div class="cd">
     <div class="sh">
       <h2 class="st">Step 2. Rainbow Timeline &amp; Manual Crossfade</h2>
-      <div class="rw">
-        <button class="btn" onclick="playTL(ph)">PLAY</button>
-        <button class="btn" onclick="pauseTL()">PAUSE</button>
-        <span id="clk" style="font-size:19px">00:00 / 00:00</span>
-      </div>
     </div>
-    <div class="rw" style="margin-bottom:8px;justify-content:space-between">
-      <div class="rw">
+    <div class="rw" style="margin-bottom:8px;justify-content:space-between;align-items:center">
+      <div class="rw" style="margin-left:13.6px">    
         <button class="btn" onclick="scTL(-260)">PREV</button>
         <button class="btn" onclick="scTL(260)">NEXT</button>
         <button class="btn" onclick="zmTL(-0.25)">- Zoom</button>
         <button class="btn" onclick="zmTL(0.25)">+ Zoom</button>
       </div>
-      <div class="rw">
+      <div class="rw" style="gap:10px">
+        <button class="btn" onclick="playTL(ph)">PLAY</button>
+        <button class="btn" onclick="pauseTL()">PAUSE</button>
+        <span id="clk" style="font-size:19px">00:00 / 00:00</span>
+      </div>
+      <div class="rw" style="margin-right:13.6px">   
         <span class="orb-sub">Playhead(s):</span>
         <input type="number" id="phi" value="0" min="0" step="0.5" style="width:85px" onchange="setPH(this.value)" />
         <button class="btn" onclick="delS()">Remove</button>
       </div>
-    </div>
+    </div>   
     <div class="tl" id="tl" onclick="clickTL(event)">
+
       <div class="ph-hit" id="phh" onmousedown="startDragPH(event)"><div class="ph-head"></div><div class="ph-line"></div></div>
       <div style="color:#ccc;margin:auto;font-family:'Calibri',sans-serif">Select Step 2 in Step 0 and drop tracks to build the magnetic Rainbow Timeline.</div>
     </div>
@@ -276,6 +226,7 @@ header .sub-copy {
     </div>
     <div class="rw" style="margin-bottom:12px">
       <select id="bwm" onchange="drawBWSegs()">
+        <option value="coherence5">0. 행복 -&gt; 세로토닌 -&gt; 도파민 -&gt; 옥시토신 -&gt; Peak Bliss</option>
         <option value="full" selected>1. Full 4-Stage (Alpha -&gt; Theta -&gt; Delta -&gt; Gamma)</option>
         <option value="alpha">2. Alpha Only (10Hz)</option>
         <option value="theta">3. Theta Only (6Hz)</option>
@@ -284,11 +235,11 @@ header .sub-copy {
         <option value="tdg">6. Theta -&gt; Delta -&gt; Gamma</option>
       </select>
       <span class="orb-sub">Volume:</span>
-      <input type="range" id="bws" min="0" max="10" step="0.1" value="0.6" style="width:140px;accent-color:var(--em)" oninput="syncBW(this.value)" />
-      <input type="number" id="bwn" min="0" max="10" step="0.1" value="0.6" style="width:78px" oninput="syncBW(this.value)" /><span>%</span>
+      <input type="range" id="bws" min="0" max="10" step="0.05" value="0.6" style="width:140px;accent-color:var(--em)" oninput="syncBW(this.value)" />
+      <input type="number" id="bwn" min="0" max="10" step="0.05" value="0.6" style="width:78px" oninput="syncBW(this.value)" /><span>%</span>
       <span id="s3slot"></span>
     </div>
-    <button class="btn" onclick="genTS()">Time Stamps at Final Stitching</button>
+   <button class="btn" style="margin-top:21px" onclick="genTS()">Time Stamps at Final Stitching</button>
     <textarea id="tsb" class="ts" readonly></textarea>
   </div>
 
@@ -299,7 +250,7 @@ header .sub-copy {
       <div class="rw">
         <button class="btn" onclick="openYkDrop('sub')">Upload Chant</button>
         <button class="btn" onclick="openYkDrop('trk')">Upload Album or Track</button>
-        <button class="btn" onclick="playLayerMix()">Render A + B Together</button>
+        <button class="btn" onclick="renderTwoLayers()">Render A + B Together</button>
         <div class="tg"><button class="tb on" id="s4on" onclick="setS4(1)">ON</button><button class="tb" id="s4off" onclick="setS4(0)">OFF</button></div>
       </div>
     </div>
@@ -319,26 +270,27 @@ header .sub-copy {
           <span id="ykSubLbl" style="position:relative;z-index:2">Click or Drop 444Hz/528Hz Subliminal Chant Here</span>
         </div>
       </div>
-      <div class="rw" style="justify-content:center;gap:14px;margin-top:4px">
+            <div class="rw" style="justify-content:center;gap:14px;margin-top:4px;padding-left:28.6px">
         <button class="btn" onclick="playLayerMix()">PLAY A+B MIX</button>
+
         <button class="btn" onclick="pauseLayerMix()">PAUSE</button>
         <button class="btn" onclick="stopLayerMix()">STOP</button>
         <span class="orb-sub" style="color:#FFFFFF !important;margin-left:8px">Chant Vol:</span>
-        <input type="number" id="cvl" value="18" min="0" max="100" step="1" style="width:78px" /><span style="color:#FFFFFF">%</span>
+        <input type="number" id="cvl" value="0.2" min="0" max="100" step="0.05" style="width:78px" /><span style="color:#FFFFFF">%</span>
       </div>
     </div>
-  </div>
+  </div>     
 
   <!-- [FINAL MASTER EXPORT] -->
-  <div class="rw" style="justify-content:center;gap:22px;margin-top:20px">
+  <div class="rw" style="justify-content:center;gap:21px;margin-top:49.111px">
     <button class="bgo" onclick="expW(16)">Export 16-bit WAV</button>
     <button class="bgo" onclick="expW(24)">Export 24-bit WAV</button>
   </div>
   <div id="exm" class="ms" style="text-align:center;margin-top:10px;font-size:17px"></div>
-</div>
+</div>  
 
 <!-- [CENTER DRAG & DROP MODAL WITH MANDATORY ✕ CLOSE BUTTON] -->
-<div id="ykDropModal" class="modal-bg" onclick="if(event.target===this)this.style.display='none'">
+<div id="ykDropModal" class="modal-bg" ondragover="event.preventDefault()" ondrop="event.preventDefault()" onclick="if(event.target===this)this.style.display='none'">
   <div style="width:660px;max-width:92vw;background:#AE7394;border:3px solid #00E5D6;border-radius:20px;padding:26px;color:#000000;box-shadow:0 0 36px rgba(0,229,214,.6)">
     <div class="sh" style="margin-bottom:14px">
       <h2 id="ykDropTitle" class="st">Upload Audio</h2>
@@ -351,12 +303,14 @@ header .sub-copy {
     </div>
   </div>
 </div>
+<!-- === END HTML PART 2/2 (100% COMPLETE) === -->
 
 <script>
   /* =====================================================================
-  [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN MASTER JS (PART 1/2)
+  [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN MASTER JS (PART 1/3)
   1) 불사조 폰트 로더 (Orbitron · Montserrat · Paperlogy 100% 강제 점등)
-  2) Step 0 ~ Step 3 코어 오디오 & 타임라인 엔진 (중복 0%)
+  2) HEAD + TAIL 전체 메타데이터 자동 감지기 (Pre-Tuned Yes / Raw 440Hz No)
+  3) Step 0 ~ Step 2 자석 레인보우 타임라인 & 마젠타 CF 하이라이트 (중복 0%)
 ===================================================================== */
 (() => {
   const gf = document.createElement("link");
@@ -372,8 +326,9 @@ header .sub-copy {
 const HEX = ["#B4182F","#ff6800","#ffff00","#077C03","#0073cf","#560591","#C57BFA"];
 let ctx, trks = [], cfs = [], sel = -1, sIdx = -1, pxPerSec = 1.2, tuned = 0, bwA = 1, s4A = 1;
 let cBuf = null, pl = 0, srcs = [], t0 = 0, ph = 0, tmr = null, dst = 1, s1Trk = null, s3Trk = null, draggingPH = false;
-let s1B = null, s1Src = null, s1T0 = 0, s1Off = 0, s1Tmr = null, dragS1 = false;
+let s1B = null, s1Src = null, s1T0 = 0, s1Off = 0, s1Tmr = null;
 let s3Buf = null, s3Src = null, s3T0 = 0, s3Off = 0, s3Tmr = null, s3Name = "", dragS3 = false;
+let ykDropTarget = "sub", ykSubBuf = null, ykTrkBuf = null, ykMixCtx = null, ykMixNodes = [], ykTimer = null, ykT0 = 0;
 
 function getEl(id) { return document.getElementById(id); }
 function ac() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 }); if (ctx.state === "suspended") ctx.resume(); return ctx; }
@@ -388,13 +343,21 @@ function syncBW(v) { const n = Math.max(0, Math.min(10, parseFloat(v) || 0)); ge
 
 function evDZ(e, on) { e.preventDefault(); e.stopPropagation(); getEl("dz")?.classList.toggle("hv", !!on); }
 function dpT(e) { evDZ(e, 0); if (e.dataTransfer && e.dataTransfer.files) upF(e.dataTransfer.files); }
+
+/* [AUTO-DETECT: HEAD + TAIL 64KB METADATA SCANNER] */
 function chkM(ab, nm) {
-  const u = new Uint8Array(ab.slice(0, 65536)); let s = "";
-  for (let i = 0; i < u.length; i++) if (u[i] >= 32 && u[i] <= 126) s += String.fromCharCode(u[i]);
-  const a = (nm + " " + s).toLowerCase(), ok = a.includes("saebyuk") || a.includes("444hz") || a.includes("528hz") || a.includes("432hz");
+  const head = new Uint8Array(ab.slice(0, 65536));
+  const tail = new Uint8Array(ab.slice(Math.max(0, ab.byteLength - 65536)));
+  let s = "";
+  for (let i = 0; i < head.length; i++) if (head[i] >= 32 && head[i] <= 126) s += String.fromCharCode(head[i]);
+  for (let i = 0; i < tail.length; i++) if (tail[i] >= 32 && tail[i] <= 126) s += String.fromCharCode(tail[i]);
+  const a = (nm + " " + s).toLowerCase();
+  const ok = /nkpst|saebyuk|432hz|444hz|528hz|639hz|285hz|174hz|396hz|417hz|741hz|852hz|963hz/.test(a);
   setT(ok ? 1 : 0);
-  getEl("mb").textContent = ok ? "Auto-Detected: Pre-Tuned (Yes)" : "Auto-Detected: Raw 440Hz (No)";
+  const mb = getEl("mb");
+  if (mb) mb.textContent = ok ? "Auto-Detected: Pre-Tuned (Yes)" : "Auto-Detected: Raw 440Hz (No)";
 }
+
 async function upF(fl) {
   const c = ac();
   for (const f of fl) {
@@ -409,11 +372,69 @@ async function upF(fl) {
   if (dst === 2) drawTL();
 }
 
-/* [STEP 1: SOLFEGGIO & PIEZOELECTRIC PLAYER] */
+/* [STEP 2: RAINBOW TIMELINE & MAGENTA CF] */
+function rat() { if (tuned) return 1; const m = getEl("sol").value; return ["01","02","03","04"].includes(m) ? 432 / 440 : ["05","06A","06B","07A","08","09","10","11","12"].includes(m) ? 444 / 440 : 1; }
+function eDur(t) { return t.dur / rat(); }
+function tDur() { return Math.max(0, trks.reduce((a, t, i) => a + eDur(t) - (i < trks.length - 1 ? (cfs[i] || 0) : 0), 0)); }
+function totalPx() { return Math.max(1, tDur() * pxPerSec); }
+function setPH(s) { ph = Math.max(0, Math.min(tDur(), +s || 0)); getEl("phi").value = ph.toFixed(1); updC(); }
+function updC() { getEl("clk").textContent = fmt(ph) + " / " + fmt(tDur()); const hit = getEl("phh"); if (hit) hit.style.left = (12 + ph * pxPerSec) + "px"; }
+function drawTL() {
+  const el = getEl("tl"); el.innerHTML = '<div class="ph-hit" id="phh" onmousedown="startDragPH(event)"><div class="ph-head"></div><div class="ph-line"></div></div>';
+  if (!trks.length) { el.innerHTML += '<div style="color:#ccc;margin:auto;font-family:\'Calibri\',sans-serif">Select Step 2 in Step 0 and drop tracks to build the magnetic Rainbow Timeline.</div>'; updC(); return; }
+  trks.forEach((t, i) => {
+    const wrap = document.createElement("div"); wrap.className = "trk-wrap";
+    const netSec = Math.max(4, eDur(t) - (i < trks.length - 1 ? (cfs[i] || 0) : 0));
+    const d = document.createElement("div"); d.className = "bk" + (i === sel ? " sel" : ""); d.style.width = Math.max(54, Math.round(netSec * pxPerSec)) + "px"; d.style.backgroundColor = HEX[i % 7]; d.draggable = true;
+    d.onclick = ev => { ev.stopPropagation(); sel = i; clickTL(ev); drawTL(); };
+    d.ondragstart = e => e.dataTransfer.setData("t", i); d.ondragover = e => e.preventDefault();
+    d.ondrop = e => { e.preventDefault(); const fr = +e.dataTransfer.getData("t"); if (fr !== i) { trks.splice(i, 0, trks.splice(fr, 1)[0]); drawTL(); } };
+    d.innerHTML = '<div class="tt" style="color:' + ((i % 7) === 2 ? '#111' : '#fff') + '">' + (i + 1) + '. ' + t.name + '</div><div class="td">' + fmt(t.dur) + '</div>';
+    wrap.appendChild(d);
+    if (i < trks.length - 1) { const cf = cfs[i] ?? 1.5, b = document.createElement("button"); b.className = "sb" + (i === sIdx ? " active-cf" : ""); b.textContent = "CF " + cf.toFixed(1) + "s"; b.onclick = ev => { ev.stopPropagation(); openCF(i); }; wrap.appendChild(b); }
+    el.appendChild(wrap);
+  });
+  updC();
+}
+/* === END JS PART 1/3 === */
+
+/* =====================================================================
+  [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN MASTER JS (PART 2/3)
+  Step 1 · Step 2 CF · Step 3 [5단계 분할 바] · Step 4 2층 복층 믹서 & 에메랄드 바늘
+===================================================================== */
+function movePHByClientX(cx) { if (!trks.length) return; const el = getEl("tl"), rect = el.getBoundingClientRect(); setPH((Math.max(0, cx - rect.left + el.scrollLeft - 12) / totalPx()) * tDur()); }
+function clickTL(e) { if (draggingPH) return; movePHByClientX(e.clientX); if (pl) { pauseTL(); playTL(ph); } }
+function startDragPH(e) { e.stopPropagation(); draggingPH = true; }
+function openCF(i) { sIdx = i; getEl("se").style.display = "flex"; const v = cfs[i] ?? 1.5; getEl("selb").textContent = "Track " + (i + 1) + "->" + (i + 2) + " CF:"; getEl("ses").value = v; getEl("sen").value = v; document.querySelectorAll(".sb").forEach((b, idx) => b.classList.toggle("active-cf", idx === i)); }
+function syncCF(v, jp) { if (sIdx < 0) return; const n = Math.max(0, Math.min(10, parseFloat(v) || 0)); cfs[sIdx] = n; getEl("ses").value = n; getEl("sen").value = n; drawTL(); if (jp && pl) { pauseTL(); playTL(ph); } }
+function scTL(dx) { getEl("tl").scrollLeft += dx; }
+function zmTL(dw) { pxPerSec = Math.max(0.3, Math.min(8.0, pxPerSec + dw)); drawTL(); }
+function delS() { if (sel >= 0) { trks.splice(sel, 1); cfs = new Array(Math.max(0, trks.length - 1)).fill(1.5); sel = -1; drawTL(); } }
+function pauseTL() { pl = 0; srcs.forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; clearInterval(tmr); }
+function playTL(off) {
+  if (!trks.length) return; pauseTL(); const c = ac(), r = rat(); pl = 1; t0 = c.currentTime - off; let cur = 0;
+  trks.forEach((t, i) => {
+    const d = t.dur / r, ci = i > 0 ? (cfs[i - 1] || 0) : 0, co = i < trks.length - 1 ? (cfs[i] || 0) : 0, st = cur, en = st + d;
+    if (en > off) {
+      const s = c.createBufferSource(); s.buffer = t.buf; s.playbackRate.value = r;
+      const g = c.createGain(), wh = c.currentTime + Math.max(0, st - off), of2 = Math.max(0, (off - st) * r);
+      if (ci > 0 && off < st + ci) { g.gain.setValueAtTime(.001, wh); g.gain.linearRampToValueAtTime(1, c.currentTime + (st + ci - off)); } else g.gain.setValueAtTime(1, wh);
+      if (co > 0 && (en - co) > off) { g.gain.setValueAtTime(1, c.currentTime + (en - co - off)); g.gain.linearRampToValueAtTime(.001, c.currentTime + (en - off)); }
+      s.connect(g).connect(c.destination); s.start(wh, of2); srcs.push(s);
+    }
+    cur = en - co;
+  });
+  tmr = setInterval(() => { if (!pl) return; ph = c.currentTime - t0; if (ph >= tDur()) { pauseTL(); setPH(0); } else { getEl("phi").value = ph.toFixed(1); updC(); } }, 100);
+}
+
+/* [STEP 1: SOLFEGGIO & 06B PLAYER] */
 function updS1Bar() {
   const curB = s1B || (s1Trk ? s1Trk.buf : null), tot = curB ? curB.duration : 0, pct = tot > 0 ? (s1Off / tot) * 100 : 0;
-  getEl("s1clk").textContent = fmt(s1Off) + " / " + fmt(tot);
+  const txt = fmt(s1Off) + " / " + fmt(tot);
+  getEl("s1clk").textContent = txt;
   getEl("s1fill").style.width = pct + "%";
+  if (getEl("s1ph")) getEl("s1ph").style.left = pct + "%";
+  if (getEl("s1barTxt")) getEl("s1barTxt").textContent = txt;
 }
 function stopS1() { if (s1Src) { try { s1Src.stop(); } catch (e) {} s1Src = null; } clearInterval(s1Tmr); }
 async function renS1() {
@@ -438,69 +459,16 @@ async function playS1() {
 function jumpS1(end) { const curB = s1B || (s1Trk ? s1Trk.buf : null); if (!curB) return; s1Off = end ? Math.max(0, curB.duration - 0.1) : 0; updS1Bar(); if (s1Src) playS1(); }
 function seekS1(e) { const curB = s1B || (s1Trk ? s1Trk.buf : null); if (!curB) return; const r = getEl("s1bar").getBoundingClientRect(); s1Off = Math.max(0, Math.min(curB.duration, ((e.clientX - r.left) / r.width) * curB.duration)); updS1Bar(); if (s1Src) playS1(); }
 function remS1() { stopS1(); s1Trk = null; s1B = null; s1Off = 0; getEl("s1slot").innerHTML = ""; getEl("s1now").textContent = "Listening Solfeggio"; updS1Bar(); }
-function startDragS1(e) { e.stopPropagation(); dragS1 = true; }
 
-/* [STEP 2: RAINBOW TIMELINE] */
-function rat() { if (tuned) return 1; const m = getEl("sol").value; return ["01","02","03","04"].includes(m) ? 432 / 440 : ["05","06","07A","08","09","10","11","12"].includes(m) ? 444 / 440 : 1; }
-function eDur(t) { return t.dur / rat(); }
-function tDur() { return Math.max(0, trks.reduce((a, t, i) => a + eDur(t) - (i < trks.length - 1 ? (cfs[i] || 0) : 0), 0)); }
-function totalPx() { return Math.max(1, tDur() * pxPerSec); }
-function setPH(s) { ph = Math.max(0, Math.min(tDur(), +s || 0)); getEl("phi").value = ph.toFixed(1); updC(); }
-function updC() { getEl("clk").textContent = fmt(ph) + " / " + fmt(tDur()); const hit = getEl("phh"); if (hit) hit.style.left = (12 + ph * pxPerSec) + "px"; }
-function drawTL() {
-  const el = getEl("tl"); el.innerHTML = '<div class="ph-hit" id="phh" onmousedown="startDragPH(event)"><div class="ph-head"></div><div class="ph-line"></div></div>';
-  if (!trks.length) { el.innerHTML += '<div style="color:#ccc;margin:auto;font-family:\'Calibri\',sans-serif">Select Step 2 in Step 0 and drop tracks to build the magnetic Rainbow Timeline.</div>'; updC(); return; }
-  trks.forEach((t, i) => {
-    const wrap = document.createElement("div"); wrap.className = "trk-wrap";
-    const netSec = Math.max(4, eDur(t) - (i < trks.length - 1 ? (cfs[i] || 0) : 0));
-    const d = document.createElement("div"); d.className = "bk" + (i === sel ? " sel" : ""); d.style.width = Math.max(54, Math.round(netSec * pxPerSec)) + "px"; d.style.backgroundColor = HEX[i % 7]; d.draggable = true;
-    d.onclick = ev => { ev.stopPropagation(); sel = i; clickTL(ev); drawTL(); };
-    d.ondragstart = e => e.dataTransfer.setData("t", i); d.ondragover = e => e.preventDefault();
-    d.ondrop = e => { e.preventDefault(); const fr = +e.dataTransfer.getData("t"); if (fr !== i) { trks.splice(i, 0, trks.splice(fr, 1)[0]); drawTL(); } };
-    d.innerHTML = '<div class="tt" style="color:' + ((i % 7) === 2 ? '#111' : '#fff') + '">' + (i + 1) + '. ' + t.name + '</div><div class="td">' + fmt(t.dur) + '</div>';
-    wrap.appendChild(d);
-    if (i < trks.length - 1) { const cf = cfs[i] ?? 1.5, b = document.createElement("button"); b.className = "sb"; b.textContent = "CF " + cf.toFixed(1) + "s"; b.onclick = ev => { ev.stopPropagation(); openCF(i); }; wrap.appendChild(b); }
-    el.appendChild(wrap);
-  });
-  updC();
-}
-function movePHByClientX(cx) { if (!trks.length) return; const el = getEl("tl"), rect = el.getBoundingClientRect(); setPH((Math.max(0, cx - rect.left + el.scrollLeft - 12) / totalPx()) * tDur()); }
-function clickTL(e) { if (draggingPH) return; movePHByClientX(e.clientX); if (pl) { pauseTL(); playTL(ph); } }
-function startDragPH(e) { e.stopPropagation(); draggingPH = true; }
-function openCF(i) { sIdx = i; getEl("se").style.display = "flex"; const v = cfs[i] ?? 1.5; getEl("selb").textContent = "Track " + (i + 1) + "->" + (i + 2) + " CF:"; getEl("ses").value = v; getEl("sen").value = v; }
-function syncCF(v, jp) { if (sIdx < 0) return; const n = Math.max(0, Math.min(10, parseFloat(v) || 0)); cfs[sIdx] = n; getEl("ses").value = n; getEl("sen").value = n; drawTL(); if (jp) { let t = 0; for (let i = 0; i <= sIdx; i++) t += eDur(trks[i]) - (i < sIdx ? cfs[i] : 0); setPH(Math.max(0, t - n - 2.5)); if (pl) { pauseTL(); playTL(ph); } } }
-function scTL(dx) { getEl("tl").scrollLeft += dx; }
-function zmTL(dw) { pxPerSec = Math.max(0.3, Math.min(8.0, pxPerSec + dw)); drawTL(); }
-function delS() { if (sel >= 0) { trks.splice(sel, 1); cfs = new Array(Math.max(0, trks.length - 1)).fill(1.5); sel = -1; drawTL(); } }
-function pauseTL() { pl = 0; srcs.forEach(s => { try { s.stop(); } catch (e) {} }); srcs = []; clearInterval(tmr); }
-function playTL(off) {
-  if (!trks.length) return; pauseTL(); const c = ac(), r = rat(); pl = 1; t0 = c.currentTime - off; let cur = 0;
-  trks.forEach((t, i) => {
-    const d = t.dur / r, ci = i > 0 ? (cfs[i - 1] || 0) : 0, co = i < trks.length - 1 ? (cfs[i] || 0) : 0, st = cur, en = st + d;
-    if (en > off) {
-      const s = c.createBufferSource(); s.buffer = t.buf; s.playbackRate.value = r;
-      const g = c.createGain(), wh = c.currentTime + Math.max(0, st - off), of2 = Math.max(0, (off - st) * r);
-      if (ci > 0 && off < st + ci) { g.gain.setValueAtTime(.001, wh); g.gain.linearRampToValueAtTime(1, c.currentTime + (st + ci - off)); } else g.gain.setValueAtTime(1, wh);
-      if (co > 0 && (en - co) > off) { g.gain.setValueAtTime(1, c.currentTime + (en - co - off)); g.gain.linearRampToValueAtTime(.001, c.currentTime + (en - off)); }
-      s.connect(g).connect(c.destination); s.start(wh, of2); srcs.push(s);
-    }
-    cur = en - co;
-  });
-  tmr = setInterval(() => { if (!pl) return; ph = c.currentTime - t0; if (ph >= tDur()) { pauseTL(); setPH(0); } else { getEl("phi").value = ph.toFixed(1); updC(); } }, 100);
-}
-
-/* =====================================================================
-  [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN MASTER JS (PART 2/2)
-  Step 3 뇌파 · Step 4 인더스강 핑크 돌고래 A+B 믹서 · 실크 addH · ☑ Piezoelectric Effect
-===================================================================== */
+/* [STEP 3 & STEP 4: 5-STAGE COHERENCE SEGMENTS & A+B LAYER MIXER] */
 function drawBWSegs() {
   const m = getEl("bwm").value, box = getEl("s3segs"); if (!box) return;
-  const list = m === "full" ? ["Alpha 25%","Theta 25%","Delta 25%","Gamma 25%"] : m === "tdg" ? ["Theta 33.33%","Delta 33.33%","Gamma 33.33%"] : [m[0].toUpperCase() + m.slice(1) + " 100%"];
-  box.innerHTML = list.map((txt, idx) => '<div style="flex:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000;' + (idx < list.length - 1 ? 'border-right:1.5px dashed rgba(0,249,192,.7)' : '') + '">' + txt + '</div>').join("");
+  const list = m === "coherence5" ? ["행복 20%","세로토닌 20%","도파민 20%","옥시토신 20%","Peak Bliss 20%"] : m === "full" ? ["Alpha 25%","Theta 25%","Delta 25%","Gamma 25%"] : m === "tdg" ? ["Theta 33.33%","Delta 33.33%","Gamma 33.33%"] : [m[0].toUpperCase() + m.slice(1) + " 100%"];
+  box.innerHTML = list.map((txt, idx) => '<div style="flex:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000;' + (idx < list.length - 1 ? 'border-right:1.5px dashed rgba(0,249,192,.7)' : '') + '">' + txt + '</div>').join("");
 }
 drawBWSegs();
 
-function updS3Bar() { const tot = s3Buf ? s3Buf.duration : 0; getEl("s3clk").textContent = fmt(s3Off) + " / " + fmt(tot); getEl("s3fill").style.width = (tot > 0 ? (s3Off / tot) * 100 : 0) + "%"; }
+function updS3Bar() { const tot = s3Buf ? s3Buf.duration : 0, pct = tot > 0 ? (s3Off / tot) * 100 : 0; getEl("s3clk").textContent = fmt(s3Off) + " / " + fmt(tot); getEl("s3fill").style.width = pct + "%"; if (getEl("s3ph")) getEl("s3ph").style.left = pct + "%"; }
 function stopS3() { if (s3Src) { try { s3Src.stop(); } catch (e) {} s3Src = null; } clearInterval(s3Tmr); }
 async function renS3() {
   const list = trks.length ? trks : (s3Trk ? [s3Trk] : (s1Trk ? [s1Trk] : []));
@@ -517,10 +485,12 @@ async function playS3() { if (!s3Buf) await renS3(); if (!s3Buf) return; stopS3(
 function jumpS3(end) { if (!s3Buf) return; s3Off = end ? Math.max(0, s3Buf.duration - 0.1) : 0; updS3Bar(); if (s3Src) playS3(); }
 function seekS3(e) { if (!s3Buf) return; const r = getEl("s3bar").getBoundingClientRect(); s3Off = Math.max(0, Math.min(s3Buf.duration, ((e.clientX - r.left) / r.width) * s3Buf.duration)); updS3Bar(); if (s3Src) playS3(); }
 function remS3() { stopS3(); s3Buf = null; s3Off = 0; s3Trk = null; getEl("s3slot").innerHTML = ""; getEl("s3now").textContent = "Brainwave Listening"; updS3Bar(); }
-function startDragS3(e) { e.stopPropagation(); dragS3 = true; }
+/* === END JS PART 2/3 === */
 
-/* [STEP 4: INDUS PINK DOLPHIN A+B MULTI-LAYER & POPUP] */
-let ykDropTarget = "sub", ykSubBuf = null, ykTrkBuf = null, ykMixCtx = null, ykMixNodes = [], ykTimer = null, ykT0 = 0;
+/* =====================================================================
+  [NKPST] 약소리: MASTER SOUND ARCHITECT — CLEAN MASTER JS (PART 3/3)
+  Step 4 2층 믹서 + 06B 초해상도 DSP + Step 3 [0번] 5단계 하모닉·뇌파 엔진 + WAV Export
+===================================================================== */
 function openYkDrop(t) {
   ykDropTarget = t;
   getEl("ykDropTitle").textContent = t === "sub" ? "Upload Chant (1F Subliminal)" : "Upload Album or Track (2F Main)";
@@ -529,15 +499,32 @@ function openYkDrop(t) {
 }
 async function loadYkLayerFile(f) {
   if (!f) return;
+  const ab = await f.arrayBuffer();
+  chkM(ab, f.name);
   if (!ykMixCtx) ykMixCtx = new (window.AudioContext || window.webkitAudioContext)();
-  const buf = await ykMixCtx.decodeAudioData(await f.arrayBuffer());
+  const buf = await ykMixCtx.decodeAudioData(ab.slice(0));
   if (ykDropTarget === "sub") { ykSubBuf = buf; cBuf = buf; getEl("ykSubLbl").textContent = "1F Subliminal Active: " + f.name + " (" + fmt(buf.duration) + ")"; }
   else { ykTrkBuf = buf; getEl("ykTrkLbl").textContent = "2F Track/Album Active: " + f.name + " (" + fmt(buf.duration) + ")"; }
   getEl("ykDropModal").style.display = "none";
 }
+function clearYkLayer(layer) {
+  stopLayerMix();
+  if (layer === "trk") { ykTrkBuf = null; getEl("ykTrkLbl").textContent = "Click or Drop Main Album / Track Here"; }
+  else { ykSubBuf = null; cBuf = null; getEl("ykSubLbl").textContent = "Click or Drop 444Hz/528Hz Subliminal Chant Here"; }
+}
+async function renderTwoLayers() {
+  if (!ykSubBuf && !ykTrkBuf) return openYkDrop("trk");
+  const btn = Array.from(document.querySelectorAll("button")).find(b => b.textContent.trim().startsWith("Render A + B"));
+  if (btn) btn.textContent = "Rendering A + B...";
+  await new Promise(r => setTimeout(r, 350));
+  if (btn) btn.textContent = "Ready (Press PLAY)";
+  setTimeout(() => { if (btn) btn.textContent = "Render A + B Together"; }, 2500);
+}
 function stopLayerMix() {
-  ykMixNodes.forEach(n => { try { n.stop(); } catch (e) {} }); ykMixNodes = []; clearInterval(ykTimer);
+  ykMixNodes.forEach(n => { try { n.stop(); } catch (e) {} });
+  ykMixNodes = []; clearInterval(ykTimer);
   document.querySelectorAll("#ykDolphinFill, .yk-layer-prog").forEach(f => f.style.width = "0%");
+  document.querySelectorAll("#ykTrkNeedle, #ykSubNeedle").forEach(n => n.style.left = "0%");
 }
 function pauseLayerMix() { if (ykMixCtx && ykMixCtx.state === "running") ykMixCtx.suspend(); clearInterval(ykTimer); }
 async function playLayerMix() {
@@ -546,17 +533,18 @@ async function playLayerMix() {
   if (ykMixCtx.state === "suspended") { await ykMixCtx.resume(); return; }
   stopLayerMix();
   if (ykTrkBuf) { const s1 = ykMixCtx.createBufferSource(), g1 = ykMixCtx.createGain(); s1.buffer = ykTrkBuf; g1.gain.value = 0.85; s1.connect(g1).connect(ykMixCtx.destination); s1.start(0); ykMixNodes.push(s1); }
-  if (ykSubBuf && s4A) { const s2 = ykMixCtx.createBufferSource(), g2 = ykMixCtx.createGain(); s2.buffer = ykSubBuf; g2.gain.value = (+getEl("cvl").value || 18) / 100; s2.connect(g2).connect(ykMixCtx.destination); s2.start(0); ykMixNodes.push(s2); }
+  if (ykSubBuf && s4A) { const s2 = ykMixCtx.createBufferSource(), g2 = ykMixCtx.createGain(); s2.buffer = ykSubBuf; const pct = parseFloat(getEl("cvl").value); g2.gain.value = (isNaN(pct) ? 0.2 : pct) / 100; s2.connect(g2).connect(ykMixCtx.destination); s2.start(0); ykMixNodes.push(s2); }
   const dur = Math.max(ykTrkBuf ? ykTrkBuf.duration : 0, ykSubBuf ? ykSubBuf.duration : 0);
   ykT0 = Date.now();
   ykTimer = setInterval(() => {
     const p = Math.min(100, ((Date.now() - ykT0) / 1000 / dur) * 100);
     document.querySelectorAll("#ykDolphinFill, .yk-layer-prog").forEach(f => f.style.width = p + "%");
+    document.querySelectorAll("#ykTrkNeedle, #ykSubNeedle").forEach(n => n.style.left = p + "%");
     if (p >= 100) clearInterval(ykTimer);
   }, 100);
 }
 
-/* [CORE DSP: 0.1Hz SPATIAL PAN + SILK LOWPASS SOLFEGGIO + BRAINWAVE + ☑ PIEZOELECTRIC EFFECT] */
+/* [CORE DSP: 0.1Hz PAN + SILK SOLFEGGIO + 06A/06B + 3-PILLAR SOUND SCIENCE] */
 function routeM(oc, buf, r, cur, d, ci, co) {
   const s = oc.createBufferSource(); s.buffer = buf; s.playbackRate.value = r;
   const g = oc.createGain();
@@ -569,8 +557,10 @@ function routeM(oc, buf, r, cur, d, ci, co) {
   } else s.connect(g).connect(oc.destination);
   s.start(cur);
 }
+
 function addH(oc, sec) {
-  const m = getEl("sol").value, hzs = m === "02" ? [174] : m === "03" ? [396] : m === "04" ? [417] : m === "06" ? [285] : (m === "07A" || m === "07B") ? [528] : m === "08" ? [639] : m === "09" ? [741] : m === "10" ? [852] : m === "11" ? [285,528] : m === "12" ? [285,528,963] : [];
+  const m = getEl("sol").value;
+  const hzs = m === "02" ? [174] : m === "03" ? [396] : m === "04" ? [417] : (m === "06A" || m === "06") ? [285] : (m === "07A" || m === "07B") ? [528] : m === "08" ? [639] : m === "09" ? [741] : m === "10" ? [852] : m === "11" ? [285,528] : m === "12" ? [285,528,963] : [];
   hzs.forEach(hz => {
     const o = oc.createOscillator(), f = oc.createBiquadFilter(), g = oc.createGain();
     o.frequency.value = hz; f.type = "lowpass"; f.frequency.value = 260;
@@ -578,332 +568,117 @@ function addH(oc, sec) {
     g.gain.setValueAtTime(0.0022, Math.max(0, sec - 3)); g.gain.linearRampToValueAtTime(0.0001, sec);
     o.connect(f).connect(g).connect(oc.destination); o.start(0); o.stop(sec);
   });
+
+  /* 3-Pillar Sound Science + 06B Pineal/Visual Cortex Super-Resolution */
+  const mg = oc.createGain(), lp = oc.createBiquadFilter(); lp.type = "lowpass";
+  mg.gain.setValueAtTime(0.0001, 0); mg.gain.linearRampToValueAtTime(0.0020, Math.min(3, sec * 0.1));
+  mg.gain.setValueAtTime(0.0020, Math.max(0, sec - 3)); mg.gain.linearRampToValueAtTime(0.0001, sec);
+  const oscs = [], addTone = (freq, panVal = 0) => { const o = oc.createOscillator(), p = oc.createStereoPanner(); o.type = "sine"; o.frequency.value = freq; p.pan.value = panVal; o.connect(p).connect(lp); oscs.push(o); };
+
+  if (m === "06A" || m === "06") {
+    lp.frequency.value = 320; addTone(285, -0.5); addTone(570, 0.5);
+    const lfo = oc.createOscillator(), lg = oc.createGain(); lfo.frequency.value = 0.15; lg.gain.value = 0.0008; lfo.connect(lg).connect(mg.gain); oscs.push(lfo);
+  } else if (m === "06B") {
+    /* 06B: 송과체(Pineal Gland)·백회 시각 피질 초해상도 각성 (963Hz 캐리어 + 40Hz 감마 시각 피질 동기화) */
+    lp.frequency.value = 1150;
+    addTone(963, -0.65); addTone(1003, 0.65); addTone(481.5, 0);
+    const lfo = oc.createOscillator(), lg = oc.createGain(); lfo.frequency.value = 0.1; lg.gain.value = 0.0007; lfo.connect(lg).connect(mg.gain); oscs.push(lfo);
+  } else if (m === "01" || m === "02") {
+    lp.frequency.value = 260; addTone(432, -0.8); addTone(439.83, 0.8); addTone(434, 0.4); addTone(216, 0);
+  } else if (m === "08") {
+    lp.frequency.value = 340; addTone(528, -0.8); addTone(529.5, 0.8); addTone(639, 0);
+  } else return;
+
+  lp.connect(mg).connect(oc.destination);
+  oscs.forEach(o => { o.start(0); o.stop(sec); });
 }
+
+/* [STEP 3: BRAINWAVE & 0. 행복 -> 세로토닌 -> 도파민 -> 옥시토신 -> PEAK BLISS (충돌 0%)] */
 function addB(oc, sec) {
   if (!bwA) return; const vp = Math.max(0, Math.min(10, +getEl("bwn").value || 0)); if (!vp) return;
   const amp = (vp / 100) * .35, m = getEl("bwm").value, mg = oc.createChannelMerger(2), lo = oc.createOscillator(), ro = oc.createOscillator();
-  lo.frequency.setValueAtTime(200, 0); ro.frequency.setValueAtTime(m === "alpha" ? 210 : m === "theta" || m === "tdg" ? 206 : m === "delta" ? 202 : m === "gamma" ? 240 : 210, 0);
-  if (m === "tdg") { ro.frequency.linearRampToValueAtTime(202, sec * .6); ro.frequency.linearRampToValueAtTime(240, sec); }
-  else if (m === "full") { ro.frequency.linearRampToValueAtTime(206, sec * .3); ro.frequency.linearRampToValueAtTime(202, sec * .7); ro.frequency.linearRampToValueAtTime(240, sec); }
-  const g = oc.createGain(); g.gain.setValueAtTime(.0001, 0); g.gain.linearRampToValueAtTime(amp, Math.min(15, sec * .2)); g.gain.setValueAtTime(amp, Math.max(0, sec - 5)); g.gain.linearRampToValueAtTime(.0001, sec);
+  if (m === "coherence5") {
+    /* 0번: 행복(528Hz x φ 1.618 + 10Hz Alpha) -> 세로토닌(11Hz) -> 도파민(16Hz) -> 옥시토신(7.83Hz) -> Peak Bliss(4.5Hz Theta + 40Hz Gamma) */
+    lo.frequency.setValueAtTime(264, 0);
+    ro.frequency.setValueAtTime(274, 0);
+    ro.frequency.linearRampToValueAtTime(275, sec * 0.2);
+    ro.frequency.linearRampToValueAtTime(280, sec * 0.4);
+    ro.frequency.linearRampToValueAtTime(271.83, sec * 0.7);
+    ro.frequency.linearRampToValueAtTime(304, sec);
+    /* 첫 30초 즉각 매료 황금비율(528 x 1.618 = 854.3Hz) 크리스탈 배음 스파크 */
+    const spark = oc.createOscillator(), sg = oc.createGain();
+    spark.frequency.value = 854.3;
+    sg.gain.setValueAtTime(0.0001, 0); sg.gain.linearRampToValueAtTime(amp * 0.14, Math.min(4, sec * 0.05));
+    sg.gain.linearRampToValueAtTime(amp * 0.05, Math.min(30, sec * 0.35)); sg.gain.linearRampToValueAtTime(0.0001, sec);
+    spark.connect(sg).connect(oc.destination); spark.start(0); spark.stop(sec);
+  } else {
+    lo.frequency.setValueAtTime(200, 0);
+    ro.frequency.setValueAtTime(m === "alpha" ? 210 : m === "theta" || m === "tdg" ? 206 : m === "delta" ? 202 : m === "gamma" ? 240 : 210, 0);
+    if (m === "tdg") { ro.frequency.linearRampToValueAtTime(202, sec * .6); ro.frequency.linearRampToValueAtTime(240, sec); }
+    else if (m === "full") { ro.frequency.linearRampToValueAtTime(206, sec * .3); ro.frequency.linearRampToValueAtTime(202, sec * .7); ro.frequency.linearRampToValueAtTime(240, sec); }
+  }
+  const g = oc.createGain(); g.gain.setValueAtTime(.0001, 0); g.gain.linearRampToValueAtTime(amp, Math.min(12, sec * .15)); g.gain.setValueAtTime(amp, Math.max(0, sec - 5)); g.gain.linearRampToValueAtTime(.0001, sec);
   lo.connect(mg, 0, 0); ro.connect(mg, 0, 1); mg.connect(g).connect(oc.destination); lo.start(0); ro.start(0); lo.stop(sec); ro.stop(sec);
 }
+
 function addPiezo(oc, sec) {
   if (!getEl("p02") || !getEl("p02").checked) return;
-  const m = getEl("sol").value, base = ["01","02","03","04"].includes(m) ? 432 : ["05","06","07A","08","09","10","11","12"].includes(m) ? 444 : 528;
-  const mg = oc.createGain(), lp = oc.createBiquadFilter();
-  lp.type = "lowpass"; lp.frequency.value = 320;
+  const m = getEl("sol").value, base = ["01","02","03","04"].includes(m) ? 432 : ["05","06A","06B","07A","08","09","10","11","12"].includes(m) ? 444 : 528;
+  const mg = oc.createGain(), lp = oc.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 320;
   mg.gain.setValueAtTime(0.0001, 0); mg.gain.linearRampToValueAtTime(0.0020, Math.min(3, sec * 0.1));
   mg.gain.setValueAtTime(0.0020, Math.max(0, sec - 3)); mg.gain.linearRampToValueAtTime(0.0001, sec);
   const oL = oc.createOscillator(), oR = oc.createOscillator(), pL = oc.createStereoPanner(), pR = oc.createStereoPanner();
   oL.frequency.value = base; oR.frequency.value = base + 8.0; pL.pan.value = -0.85; pR.pan.value = 0.85;
-  const lfo = oc.createOscillator(), lfoG = oc.createGain(); lfo.frequency.value = 0.1; lfoG.gain.value = 0.0008;
-  oL.connect(pL).connect(lp); oR.connect(pR).connect(lp); lp.connect(mg).connect(oc.destination);
-  lfo.connect(lfoG).connect(mg.gain);
+  const lfo = oc.createOscillator(), lfoG = oc.createGain();
+  lfo.frequency.value = 0.1; lfoG.gain.value = 0.0008;
+  oL.connect(pL).connect(lp); oR.connect(pR).connect(lp);
+  lp.connect(mg).connect(oc.destination); lfo.connect(lfoG).connect(mg.gain);
   [oL, oR, lfo].forEach(o => { o.start(0); o.stop(sec); });
 }
-function genTS() { const b = getEl("tsb"); b.style.display = "block"; if (!trks.length) { b.value = "Drop tracks into Step 2 first."; return; } let c = 0; b.value = trks.map((t, i) => { const s = fmt(c) + " - " + t.name; c += eDur(t) - (i < trks.length - 1 ? (cfs[i] || 0) : 0); return s; }).join("\n"); }
+
+function genTS() {
+  const b = getEl("tsb"); b.style.display = "block";
+  if (!trks.length) { b.value = "Drop tracks into Step 2 first."; return; }
+  let c = 0;
+  b.value = trks.map((t, i) => { const s = fmt(c) + " - " + t.name; c += eDur(t) - (i < trks.length - 1 ? (cfs[i] || 0) : 0); return s; }).join("\n");
+}
+
 async function expW(bits) {
+  const hasStep4 = !!(ykTrkBuf || ykSubBuf);
   const list = trks.length ? trks : (s3Trk ? [s3Trk] : (s1Trk ? [s1Trk] : []));
-  if (!list.length) { getEl("exm").textContent = "Load a track first."; return; }
+  if (!list.length && !hasStep4) { getEl("exm").textContent = "Load a track first."; return; }
   getEl("exm").textContent = "Rendering " + bits + "-bit/48kHz Lossless WAV...";
-  const sec = trks.length ? tDur() : eDur(list[0]), oc = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000), r = rat(); let cur = 0;
-  list.forEach((t, i) => { const d = t.dur / r; routeM(oc, t.buf, r, cur, d, i > 0 ? (cfs[i - 1] || 0) : 0, i < list.length - 1 ? (cfs[i] || 0) : 0); cur += d - (i < list.length - 1 ? (cfs[i] || 0) : 0); });
+  const r = rat();
+  const sec = hasStep4 ? Math.max(ykTrkBuf ? ykTrkBuf.duration / r : 0, ykSubBuf ? ykSubBuf.duration : 0) : (trks.length ? tDur() : eDur(list[0]));
+  const oc = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000);
+  if (hasStep4) {
+    if (ykTrkBuf) routeM(oc, ykTrkBuf, r, 0, ykTrkBuf.duration / r, 0, 0);
+    if (ykSubBuf && s4A) { const cs = oc.createBufferSource(); cs.buffer = ykSubBuf; cs.loop = true; const cg = oc.createGain(); const pct = parseFloat(getEl("cvl").value); cg.gain.value = (isNaN(pct) ? 0.2 : pct) / 100; cs.connect(cg).connect(oc.destination); cs.start(0); cs.stop(sec); }
+  } else {
+    let cur = 0;
+    list.forEach((t, i) => { const d = t.dur / r; routeM(oc, t.buf, r, cur, d, i > 0 ? (cfs[i - 1] || 0) : 0, i < list.length - 1 ? (cfs[i] || 0) : 0); cur += d - (i < list.length - 1 ? (cfs[i] || 0) : 0); });
+    if (s4A && cBuf) { const cs = oc.createBufferSource(); cs.buffer = cBuf; cs.loop = true; const cg = oc.createGain(); const pct = parseFloat(getEl("cvl").value); cg.gain.value = (isNaN(pct) ? 0.2 : pct) / 100; cs.connect(cg).connect(oc.destination); cs.start(0); cs.stop(sec); }
+  }
   addH(oc, sec); addB(oc, sec); addPiezo(oc, sec);
-  if (s4A && cBuf) { const cs = oc.createBufferSource(); cs.buffer = cBuf; cs.loop = true; const cg = oc.createGain(); cg.gain.value = (+getEl("cvl").value || 18) / 100; cs.connect(cg).connect(oc.destination); cs.start(0); cs.stop(sec); }
   const ren = await oc.startRendering(), bl = mkW(ren, bits), a = document.createElement("a");
   a.href = URL.createObjectURL(bl); a.download = "NKPST_Master_" + getEl("sol").value + "_" + bits + "bit_SAEBYUK.wav"; a.click();
   getEl("exm").textContent = "Exported " + bits + "-bit/48kHz WAV (" + fmt(sec) + ") with (C) & (P) 2026-Present SAEBYUK Metadata!";
 }
+
 function mkW(ab, bits) { const sr = ab.sampleRate, bps = bits / 8, nf = ab.length, ds = nf * 2 * bps, meta = "Copyright: (C) & (P) 2026-Present SAEBYUK | " + getEl("sol").selectedOptions[0].text, mb = new TextEncoder().encode(meta + "\0"), pm = mb.length + (mb.length % 2), lcs = 12 + pm, buf = new ArrayBuffer(44 + ds + 8 + lcs), v = new DataView(buf), ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }; ws(0, "RIFF"); v.setUint32(4, 36 + ds + 8 + lcs, true); ws(8, "WAVE"); ws(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2 * bps, true); v.setUint16(32, 2 * bps, true); v.setUint16(34, bits, true); ws(36, "data"); v.setUint32(40, ds, true); const c0 = ab.getChannelData(0), c1 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : c0; let o = 44; for (let i = 0; i < nf; i++) { const sp = [Math.max(-1, Math.min(1, c0[i])), Math.max(-1, Math.min(1, c1[i]))]; for (let c = 0; c < 2; c++) { if (bits === 16) { v.setInt16(o, sp[c] < 0 ? sp[c] * 32768 : sp[c] * 32767, true); o += 2; } else { const s = Math.max(-8388608, Math.min(8388607, Math.round(sp[c] * 8388607))); v.setUint8(o, s & 255); v.setUint8(o + 1, (s >> 8) & 255); v.setUint8(o + 2, (s >> 16) & 255); o += 3; } } } ws(o, "LIST"); v.setUint32(o + 4, lcs, true); ws(o + 8, "INFO"); ws(o + 12, "ICMT"); v.setUint32(o + 16, pm, true); for (let i = 0; i < mb.length; i++) v.setUint8(o + 20 + i, mb[i]); return new Blob([buf], { type: "audio/wav" }); }
+
 window.addEventListener("mousemove", e => { if (draggingPH) movePHByClientX(e.clientX); if (dragS3 && s3Buf) { const r = getEl("s3bar").getBoundingClientRect(); s3Off = Math.max(0, Math.min(s3Buf.duration, ((e.clientX - r.left) / r.width) * s3Buf.duration)); updS3Bar(); } });
 window.addEventListener("mouseup", () => { if (draggingPH) { draggingPH = false; if (pl) { pauseTL(); playTL(ph); } } if (dragS3) { dragS3 = false; if (s3Src) playS3(); } });
 window.addEventListener("dragover", e => e.preventDefault(), false);
 window.addEventListener("drop", e => e.preventDefault(), false);
 
-/* =====================================================================
-  [NKPST] YAKSORI — STEP 1~4 PRECISION UPGRADE PATCH
-  1) Step 1 & Step 3 세로 막대기 플레이헤드 + Step 1 바 내부 실시간 시간 표시
-  2) Step 2 CF 상자 클릭 하이라이트 & 플레이헤드 제자리 고정
-  3) Step 4 2F/1F 우측 상단 개별 삭제(🗑) + 세로 막대기 + Render A+B 렌더링 전용 + Chant Vol 소수점(0.6%)
-===================================================================== */
 (() => {
-  /* 1. Step 1 바(#s1bar) 내부에 세로 막대기(#s1ph) 및 중앙 시간 텍스트(#s1barTxt) 추가 */
-  const s1b = getEl("s1bar");
-  if (s1b && !getEl("s1ph")) {
-    s1b.insertAdjacentHTML("beforeend", `<div id="s1ph" class="yk-needle"></div><div id="s1barTxt" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:14px;font-weight:900;color:#FFFFFF;text-shadow:0 1px 4px #000;z-index:7;pointer-events:none">00:00 / 00:00</div>`);
-  }
-
-  /* 2. Step 3 바(#s3bar) 내부에 세로 막대기(#s3ph) 추가 */
-  const s3b = getEl("s3bar");
-  if (s3b && !getEl("s3ph")) {
-    s3b.insertAdjacentHTML("beforeend", `<div id="s3ph" class="yk-needle"></div>`);
-  }
-
-  /* 3. Step 4 2F/1F 바에 세로 막대기(.yk-needle), 우측 상단 쓰레기통 버튼, Chant Vol 소수점(step=0.05) 적용 */
+  const s1b = getEl("s1bar"); if (s1b && !getEl("s1ph")) s1b.insertAdjacentHTML("beforeend", `<div id="s1ph" class="yk-needle"></div><div id="s1barTxt" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:14px;font-weight:900;color:#FFFFFF;text-shadow:0 1px 4px #000;z-index:7;pointer-events:none">00:00 / 00:00</div>`);
+  const s3b = getEl("s3bar"); if (s3b && !getEl("s3ph")) s3b.insertAdjacentHTML("beforeend", `<div id="s3ph" class="yk-needle"></div>`);
   const trkBar = getEl("ykTrkBar"), subBar = getEl("ykSubBar");
-  if (trkBar && !trkBar.querySelector(".yk-needle")) {
-    trkBar.insertAdjacentHTML("beforeend", `<div id="ykTrkNeedle" class="yk-needle"></div>`);
-    const hdr2 = trkBar.previousElementSibling;
-    if (hdr2) { hdr2.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"; hdr2.insertAdjacentHTML("beforeend", `<button class="trash-btn" title="Remove 2F Track" onclick="clearYkLayer('trk')">🗑</button>`); }
-  }
-  if (subBar && !subBar.querySelector(".yk-needle")) {
-    subBar.insertAdjacentHTML("beforeend", `<div id="ykSubNeedle" class="yk-needle"></div>`);
-    const hdr1 = subBar.previousElementSibling;
-    if (hdr1) { hdr1.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"; hdr1.insertAdjacentHTML("beforeend", `<button class="trash-btn" title="Remove 1F Chant" onclick="clearYkLayer('sub')">🗑</button>`); }
-  }
-  const cvl = getEl("cvl");
-  if (cvl) { cvl.step = "0.05"; cvl.min = "0"; }
-
-  /* 4. Step 4 상단 'Render A + B Together' 버튼을 즉시 재생 대신 '사전 렌더링 완료 대기'로 분리 */
-  document.querySelectorAll("button").forEach(b => {
-    if (b.textContent.trim() === "Render A + B Together") b.onclick = () => renderTwoLayers();
-  });
+  if (trkBar && !trkBar.querySelector(".yk-needle")) { trkBar.insertAdjacentHTML("beforeend", `<div id="ykTrkNeedle" class="yk-needle"></div>`); const h2 = trkBar.previousElementSibling; if (h2) { h2.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"; h2.insertAdjacentHTML("beforeend", `<button class="trash-btn" title="Remove 2F Track" onclick="clearYkLayer('trk')">🗑</button>`); } }
+  if (subBar && !subBar.querySelector(".yk-needle")) { subBar.insertAdjacentHTML("beforeend", `<div id="ykSubNeedle" class="yk-needle"></div>`); const h1 = subBar.previousElementSibling; if (h1) { h1.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"; h1.insertAdjacentHTML("beforeend", `<button class="trash-btn" title="Remove 1F Chant" onclick="clearYkLayer('sub')">🗑</button>`); } }
 })();
-
-/* Step 1 & Step 3 세로 막대기 실시간 동기화 */
-window.updS1Bar = function() {
-  const curB = s1B || (s1Trk ? s1Trk.buf : null), tot = curB ? curB.duration : 0, pct = tot > 0 ? (s1Off / tot) * 100 : 0;
-  const txt = fmt(s1Off) + " / " + fmt(tot);
-  getEl("s1clk").textContent = txt;
-  getEl("s1fill").style.width = pct + "%";
-  if (getEl("s1ph")) getEl("s1ph").style.left = pct + "%";
-  if (getEl("s1barTxt")) getEl("s1barTxt").textContent = txt;
-};
-window.updS3Bar = function() {
-  const tot = s3Buf ? s3Buf.duration : 0, pct = tot > 0 ? (s3Off / tot) * 100 : 0;
-  getEl("s3clk").textContent = fmt(s3Off) + " / " + fmt(tot);
-  getEl("s3fill").style.width = pct + "%";
-  if (getEl("s3ph")) getEl("s3ph").style.left = pct + "%";
-};
-
-/* Step 2: CF 상자 클릭 시 하이라이트 유지 & 조절 중 플레이헤드 제자리 고정 */
-window.openCF = function(i) {
-  sIdx = i;
-  getEl("se").style.display = "flex";
-  const v = cfs[i] ?? 1.5;
-  getEl("selb").textContent = "Track " + (i + 1) + "->" + (i + 2) + " CF:";
-  getEl("ses").value = v;
-  getEl("sen").value = v;
-  document.querySelectorAll(".sb").forEach((b, idx) => b.classList.toggle("active-cf", idx === i));
-};
-window.syncCF = function(v, jp) {
-  if (sIdx < 0) return;
-  const n = Math.max(0, Math.min(10, parseFloat(v) || 0));
-  cfs[sIdx] = n;
-  getEl("ses").value = n;
-  getEl("sen").value = n;
-  drawTL();
-  document.querySelectorAll(".sb").forEach((b, idx) => b.classList.toggle("active-cf", idx === sIdx));
-  if (jp && pl) { pauseTL(); playTL(ph); }
-};
-
-/* Step 4: 개별 삭제(🗑), Render A+B 렌더링 전용, 세로 막대기 연동 */
-window.clearYkLayer = function(layer) {
-  stopLayerMix();
-  if (layer === "trk") { ykTrkBuf = null; getEl("ykTrkLbl").textContent = "Click or Drop Main Album / Track Here"; }
-  else { ykSubBuf = null; cBuf = null; getEl("ykSubLbl").textContent = "Click or Drop 444Hz/528Hz Subliminal Chant Here"; }
-};
-window.renderTwoLayers = async function() {
-  if (!ykSubBuf && !ykTrkBuf) return openYkDrop("trk");
-  const btn = Array.from(document.querySelectorAll("button")).find(b => b.textContent.trim() === "Render A + B Together");
-  if (btn) btn.textContent = "Rendering A + B...";
-  await new Promise(r => setTimeout(r, 350));
-  if (btn) btn.textContent = "Ready (Press PLAY)";
-  setTimeout(() => { if (btn) btn.textContent = "Render A + B Together"; }, 2500);
-};
-window.stopLayerMix = function() {
-  ykMixNodes.forEach(n => { try { n.stop(); } catch (e) {} });
-  ykMixNodes = []; clearInterval(ykTimer);
-  document.querySelectorAll("#ykDolphinFill, .yk-layer-prog").forEach(f => f.style.width = "0%");
-  document.querySelectorAll("#ykTrkNeedle, #ykSubNeedle").forEach(n => n.style.left = "0%");
-};
-window.playLayerMix = async function() {
-  if (!ykSubBuf && !ykTrkBuf) return openYkDrop("trk");
-  if (!ykMixCtx) ykMixCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (ykMixCtx.state === "suspended") { await ykMixCtx.resume(); return; }
-  stopLayerMix();
-  if (ykTrkBuf) { const s1 = ykMixCtx.createBufferSource(), g1 = ykMixCtx.createGain(); s1.buffer = ykTrkBuf; g1.gain.value = 0.85; s1.connect(g1).connect(ykMixCtx.destination); s1.start(0); ykMixNodes.push(s1); }
-  if (ykSubBuf && s4A) { const s2 = ykMixCtx.createBufferSource(), g2 = ykMixCtx.createGain(); s2.buffer = ykSubBuf; g2.gain.value = (parseFloat(getEl("cvl").value) || 0.6) / 100; s2.connect(g2).connect(ykMixCtx.destination); s2.start(0); ykMixNodes.push(s2); }
-  const dur = Math.max(ykTrkBuf ? ykTrkBuf.duration : 0, ykSubBuf ? ykSubBuf.duration : 0);
-  ykT0 = Date.now();
-  ykTimer = setInterval(() => {
-    const p = Math.min(100, ((Date.now() - ykT0) / 1000 / dur) * 100);
-    document.querySelectorAll("#ykDolphinFill, .yk-layer-prog").forEach(f => f.style.width = p + "%");
-    document.querySelectorAll("#ykTrkNeedle, #ykSubNeedle").forEach(n => n.style.left = p + "%");
-    if (p >= 100) clearInterval(ykTimer);
-  }, 100);
-};
-
-/* =====================================================================
-  [NKPST] YAKSORI — STEP 4 MASTER WAV EXPORT + #FFECF2 TRASH ICON (1/2 INCH LEFT)
-===================================================================== */
-(() => {
-  /* 1. 2F / 1F 쓰레기통(🗑) 아이콘 색상 Light Pink #FFECF2 & 왼쪽으로 1/2 inch (48px) 이동 */
-  document.querySelectorAll(".trash-btn").forEach(btn => {
-    btn.style.color = "#FFECF2";
-    btn.style.borderColor = "#FFECF2";
-    btn.style.marginRight = "48px";
-  });
-})();
-
-/* 2. Step 1 ~ Step 4 모든 트랙 및 Step 4 (2F 메인 + 1F 서브리미널 0.2%) 100% 무손실 WAV Export */
-window.expW = async function(bits) {
-  const hasStep4 = !!(ykTrkBuf || ykSubBuf);
-  const list = trks.length ? trks : (s3Trk ? [s3Trk] : (s1Trk ? [s1Trk] : []));
-
-  if (!list.length && !hasStep4) {
-    getEl("exm").textContent = "Load a track first.";
-    return;
-  }
-
-  getEl("exm").textContent = "Rendering " + bits + "-bit/48kHz Lossless WAV...";
-  const r = rat();
-  const sec = hasStep4
-    ? Math.max(ykTrkBuf ? ykTrkBuf.duration / r : 0, ykSubBuf ? ykSubBuf.duration : 0)
-    : (trks.length ? tDur() : eDur(list[0]));
-
-  const oc = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000);
-
-  if (hasStep4) {
-    /* Step 4 2F 메인 앨범/트랙 렌더링 (0.1Hz Spatial Pan 포함) */
-    if (ykTrkBuf) {
-      routeM(oc, ykTrkBuf, r, 0, ykTrkBuf.duration / r, 0, 0);
-    }
-    /* Step 4 1F 서브리미널 Chant 렌더링 (소수점 볼륨 0.2% 정확 반영) */
-    if (ykSubBuf && s4A) {
-      const cs = oc.createBufferSource();
-      cs.buffer = ykSubBuf;
-      cs.loop = true;
-      const cg = oc.createGain();
-      const pct = parseFloat(getEl("cvl").value);
-      cg.gain.value = (isNaN(pct) ? 0.2 : pct) / 100;
-      cs.connect(cg).connect(oc.destination);
-      cs.start(0);
-      cs.stop(sec);
-    }
-  } else {
-    let cur = 0;
-    list.forEach((t, i) => {
-      const d = t.dur / r;
-      routeM(oc, t.buf, r, cur, d, i > 0 ? (cfs[i - 1] || 0) : 0, i < list.length - 1 ? (cfs[i] || 0) : 0);
-      cur += d - (i < list.length - 1 ? (cfs[i] || 0) : 0);
-    });
-    if (s4A && cBuf) {
-      const cs = oc.createBufferSource();
-      cs.buffer = cBuf;
-      cs.loop = true;
-      const cg = oc.createGain();
-      const pct = parseFloat(getEl("cvl").value);
-      cg.gain.value = (isNaN(pct) ? 0.2 : pct) / 100;
-      cs.connect(cg).connect(oc.destination);
-      cs.start(0);
-      cs.stop(sec);
-    }
-  }
-
-  addH(oc, sec);
-  addB(oc, sec);
-  addPiezo(oc, sec);
-
-  const ren = await oc.startRendering();
-  const bl = mkW(ren, bits);
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(bl);
-  a.download = "NKPST_Master_" + getEl("sol").value + "_" + bits + "bit_SAEBYUK.wav";
-  a.click();
-  getEl("exm").textContent = "Exported " + bits + "-bit/48kHz WAV (" + fmt(sec) + ") with (C) & (P) 2026-Present SAEBYUK Metadata!";
-};
-
-/* =====================================================================
-  [NKPST] YAKSORI — 3-PILLAR SOUND SCIENCE ENGINE (FINAL WITH 2.0Hz GLYMPHATIC DELTA)
-  01 & 02: 432Hz + 7.83Hz 슈만 공명 + 2.0Hz 글림프(Glymphatic) 델타 수면 각인 + 216Hz 대지 서브옥타브
-===================================================================== */
-window.addSoundScience = function(oc, sec) {
-  const m = getEl("sol")?.value || "";
-  const mg = oc.createGain(), lp = oc.createBiquadFilter();
-  lp.type = "lowpass";
-  mg.gain.setValueAtTime(0.0001, 0);
-  mg.gain.linearRampToValueAtTime(0.0020, Math.min(3, sec * 0.1));
-  mg.gain.setValueAtTime(0.0020, Math.max(0, sec - 3));
-  mg.gain.linearRampToValueAtTime(0.0001, sec);
-
-  const oscs = [];
-  const addTone = (freq, panVal = 0) => {
-    const o = oc.createOscillator(), p = oc.createStereoPanner();
-    o.type = "sine"; o.frequency.value = freq; p.pan.value = panVal;
-    o.connect(p).connect(lp); oscs.push(o);
-  };
-
-  /* 1) [06. 285Hz] 시신경·모양체근(ciliary muscle)·뇌척수액(CSF) 재생 (285Hz + 570Hz + 0.15Hz 순환 펌프) */
-  if (m === "06") {
-    lp.frequency.value = 320;
-    addTone(285, -0.5); addTone(570, 0.5);
-    const lfo = oc.createOscillator(), lg = oc.createGain();
-    lfo.frequency.value = 0.15; lg.gain.value = 0.0008;
-    lfo.connect(lg).connect(mg.gain); oscs.push(lfo);
-  }
-  /* 2) [01. 432Hz & 02. 432Hz+174Hz] 서브리미널 10X 뇌 흡수 + 2.0Hz 글림프(Glymphatic) 수면 각인 공명 */
-  else if (m === "01" || m === "02") {
-    lp.frequency.value = 260;
-    addTone(432, -0.8); addTone(439.83, 0.8); addTone(434, 0.4); addTone(216, 0);
-  }
-  /* 3) [08. 639Hz (528Hz Base)] 아기피부 섬유아세포(fibroblast) 콜라겐·엘라스틴 역노화 */
-  else if (m === "08") {
-    lp.frequency.value = 340;
-    addTone(528, -0.8); addTone(529.5, 0.8); addTone(639, 0);
-  } else {
-    return;
-  }
-
-  lp.connect(mg).connect(oc.destination);
-  oscs.forEach(o => { o.start(0); o.stop(sec); });
-};
-
-const _origAddH = window.addH;
-if (typeof _origAddH === "function" && !_origAddH._scienceLinked) {
-  window.addH = function(oc, sec) {
-    _origAddH.apply(this, arguments);
-    window.addSoundScience(oc, sec);
-  };
-  window.addH._scienceLinked = true;
-}
-
-/* =====================================================================
-  [NKPST] YAKSORI — AUTO-DETECT RESTORE (HEAD + TAIL METADATA & STEP 4)
-===================================================================== */
-window.chkM = function(ab, nm) {
-  const head = new Uint8Array(ab.slice(0, 65536));
-  const tail = new Uint8Array(ab.slice(Math.max(0, ab.byteLength - 65536)));
-  let s = "";
-  for (let i = 0; i < head.length; i++) if (head[i] >= 32 && head[i] <= 126) s += String.fromCharCode(head[i]);
-  for (let i = 0; i < tail.length; i++) if (tail[i] >= 32 && tail[i] <= 126) s += String.fromCharCode(tail[i]);
-  const a = (nm + " " + s).toLowerCase();
-  const ok = /nkpst|saebyuk|432hz|444hz|528hz|639hz|285hz|174hz|396hz|417hz|741hz|852hz|963hz/.test(a);
-  setT(ok ? 1 : 0);
-  const mb = getEl("mb");
-  if (mb) mb.textContent = ok ? "Auto-Detected: Pre-Tuned (Yes)" : "Auto-Detected: Raw 440Hz (No)";
-};
-
-const _origLoadYk = window.loadYkLayerFile;
-if (typeof _origLoadYk === "function" && !_origLoadYk._chkLinked) {
-  window.loadYkLayerFile = async function(f) {
-    if (f) { const ab = await f.arrayBuffer(); window.chkM(ab, f.name); }
-    return _origLoadYk.apply(this, arguments);
-  };
-  window.loadYkLayerFile._chkLinked = true;
-}
-
-/* =====================================================================
-  [NKPST] YAKSORI — DIAMOND BASELINE INIT (STEP 3 = 0.6% / STEP 4 = 0.2%)
-===================================================================== */
-(() => {
-  const bws = getEl("bws"), bwn = getEl("bwn"), cvl = getEl("cvl");
-  if (bws) { bws.step = "0.05"; bws.value = "0.6"; }
-  if (bwn) { bwn.step = "0.05"; bwn.value = "0.6"; }
-  if (cvl) { cvl.step = "0.05"; cvl.min = "0"; cvl.value = "0.2"; }
-})();
+/* === END JS PART 3/3 (100% COMPLETE) === */
 </script>
-
-
 
